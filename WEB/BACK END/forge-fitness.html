@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE FITNESS — Forge Your Strength. Transform Your Life.</title>
+<meta name="description" content="Premium luxury gym in the city. Join Forge Fitness for world-class equipment, expert trainers, and exclusive membership plans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0A;
+  --bg2:#121212;
+  --gold:#FFD700;
+  --gold2:#FFA500;
+  --blue:#00CFFF;
+  --white:#FFFFFF;
+  --gray:#A0A0A0;
+  --glass:rgba(255,255,255,0.04);
+  --glass-border:rgba(255,215,0,0.15);
+  --card:rgba(18,18,18,0.9);
+  --red:#FF4444;
+  --green:#00FF88;
+  --orange:#FF8C00;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ===== UTILITIES ===== */
+.hidden{display:none!important}
+.gold{color:var(--gold)}
+.blue{color:var(--blue)}
+h1,h2,h3,h4,h5{font-family:'Poppins',sans-serif}
+.section-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;text-align:center;margin-bottom:.5rem}
+.section-sub{text-align:center;color:var(--gray);margin-bottom:3.5rem;font-size:1.05rem}
+.gold-line{width:80px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:.8rem auto 1.5rem;border-radius:2px}
+section{padding:90px 5%}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:600;font-size:.95rem;cursor:pointer;border:none;transition:all .3s;text-decoration:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;box-shadow:0 0 20px rgba(255,215,0,.35)}
+.btn-gold:hover{box-shadow:0 0 40px rgba(255,215,0,.7);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1.5px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:rgba(255,215,0,.1);box-shadow:0 0 20px rgba(255,215,0,.3)}
+.btn-blue{background:linear-gradient(135deg,var(--blue),#0080FF);color:#000}
+.btn-blue:hover{box-shadow:0 0 30px rgba(0,207,255,.6);transform:translateY(-2px)}
+.glass-card{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(20px);border-radius:20px;padding:2rem;transition:all .35s}
+.glass-card:hover{border-color:var(--gold);box-shadow:0 0 30px rgba(255,215,0,.15);transform:translateY(-5px)}
+
+/* ===== NAV ===== */
+#navbar{position:fixed;top:0;width:100%;z-index:9999;padding:1rem 5%;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+#navbar.scrolled{background:rgba(10,10,10,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+.nav-logo{font-family:'Poppins',sans-serif;font-weight:900;font-size:1.5rem;color:var(--gold);letter-spacing:2px;text-decoration:none}
+.nav-logo span{color:var(--white)}
+.nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--gray);font-size:.85rem;font-weight:500;text-decoration:none;transition:.3s;letter-spacing:.5px}
+.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;gap:.7rem}
+.nav-actions .btn{padding:10px 20px;font-size:.82rem}
+#hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+#hamburger span{width:24px;height:2px;background:var(--gold);border-radius:2px;transition:.3s}
+#mobile-menu{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(10,10,10,.98);z-index:9998;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+#mobile-menu.open{display:flex}
+#mobile-menu a{color:var(--white);font-size:1.5rem;font-family:'Poppins',sans-serif;font-weight:700;text-decoration:none;transition:.3s}
+#mobile-menu a:hover{color:var(--gold)}
+#mobile-close{position:absolute;top:1.5rem;right:5%;font-size:2rem;color:var(--gold);cursor:pointer;background:none;border:none}
+
+/* ===== HERO ===== */
+#hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0}
+#hero-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(10,10,10,.9));z-index:2}
+.hero-content{position:relative;z-index:3;text-align:center;padding:0 5%}
+.hero-badge{display:inline-block;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.4);color:var(--gold);font-size:.78rem;letter-spacing:3px;font-weight:600;padding:7px 20px;border-radius:50px;margin-bottom:1.5rem;font-family:'Poppins',sans-serif}
+.hero-title{font-size:clamp(3.5rem,12vw,9rem);font-weight:900;letter-spacing:-2px;line-height:.95;margin-bottom:1.2rem;background:linear-gradient(135deg,#fff 0%,var(--gold) 50%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--gray);margin-bottom:2.5rem;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6}
+.hero-btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:4rem}
+.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:3rem}
+.stat-item{text-align:center}
+.stat-num{font-family:'Poppins',sans-serif;font-size:2.5rem;font-weight:900;color:var(--gold)}
+.stat-label{color:var(--gray);font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.about-text h3{font-size:1.8rem;margin-bottom:1rem;color:var(--gold)}
+.about-text p{color:var(--gray);line-height:1.8;margin-bottom:1.2rem}
+.facilities-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;margin-top:2rem}
+.facility-item{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:1rem;text-align:center;transition:.3s}
+.facility-item:hover{border-color:var(--gold);background:rgba(255,215,0,.05)}
+.facility-icon{font-size:1.8rem;margin-bottom:.5rem}
+.facility-item p{font-size:.78rem;color:var(--gray)}
+
+/* ===== SERVICES ===== */
+#services{background:var(--bg2)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem}
+.service-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:2rem;text-align:center;position:relative;overflow:hidden;transition:.35s;cursor:default}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,215,0,.05),transparent);opacity:0;transition:.3s}
+.service-card:hover::before{opacity:1}
+.service-card:hover{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 20px 50px rgba(255,215,0,.15)}
+.service-icon{font-size:2.5rem;margin-bottom:1rem}
+.service-card h3{font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
+.service-card p{font-size:.82rem;color:var(--gray)}
+
+/* ===== MEMBERSHIP ===== */
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1000px;margin:0 auto}
+.plan-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:2.5rem;position:relative;transition:.35s;overflow:hidden}
+.plan-card.popular{border-color:var(--gold);box-shadow:0 0 50px rgba(255,215,0,.2)}
+.plan-card.best{border-color:var(--blue);box-shadow:0 0 50px rgba(0,207,255,.2)}
+.plan-card:hover{transform:translateY(-8px)}
+.plan-badge{position:absolute;top:1.5rem;right:1.5rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:1px}
+.plan-badge.blue-badge{background:linear-gradient(135deg,var(--blue),#0080FF);color:#000}
+.plan-name{font-size:.8rem;letter-spacing:3px;color:var(--gray);text-transform:uppercase;margin-bottom:.8rem}
+.plan-price{font-family:'Poppins',sans-serif;font-size:3rem;font-weight:900;color:var(--gold);line-height:1}
+.plan-period{font-size:.85rem;color:var(--gray);margin-bottom:2rem}
+.plan-features{list-style:none;margin-bottom:2rem}
+.plan-features li{padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem;color:var(--gray);display:flex;align-items:center;gap:.7rem}
+.plan-features li::before{content:'✓';color:var(--gold);font-weight:700;font-size:1rem}
+.plan-card .btn{width:100%;justify-content:center}
+
+/* ===== TRAINERS ===== */
+#trainers{background:var(--bg2)}
+.trainers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem}
+.trainer-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;overflow:hidden;transition:.35s}
+.trainer-card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 20px 50px rgba(255,215,0,.15)}
+.trainer-avatar{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:linear-gradient(135deg,#1a1a1a,#2a2a2a)}
+.trainer-info{padding:1.5rem}
+.trainer-info h3{font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.trainer-spec{color:var(--gold);font-size:.8rem;font-weight:600;margin-bottom:.5rem}
+.trainer-exp{color:var(--gray);font-size:.8rem;margin-bottom:1rem}
+.trainer-actions{display:flex;gap:.7rem}
+.trainer-actions .btn{flex:1;justify-content:center;padding:10px 12px;font-size:.78rem}
+
+/* ===== BMI ===== */
+.bmi-container{max-width:700px;margin:0 auto}
+.bmi-form{background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:2.5rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.5rem}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-group label{font-size:.83rem;color:var(--gray);font-weight:500}
+.form-group input,.form-group select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 16px;color:var(--white);font-size:.9rem;font-family:'Inter',sans-serif;transition:.3s;outline:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold);box-shadow:0 0 15px rgba(255,215,0,.15)}
+.form-group select option{background:#121212}
+.bmi-result{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:2rem;margin-top:1.5rem}
+.bmi-value{font-family:'Poppins',sans-serif;font-size:4rem;font-weight:900;color:var(--gold);text-align:center}
+.bmi-category{text-align:center;font-size:1.2rem;font-weight:700;margin-bottom:1.5rem}
+.bmi-details{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.bmi-detail-item{background:rgba(255,255,255,.03);border-radius:12px;padding:1rem;text-align:center}
+.bmi-detail-item .label{font-size:.75rem;color:var(--gray);margin-bottom:.3rem}
+.bmi-detail-item .value{font-size:.95rem;font-weight:600;color:var(--gold)}
+
+/* ===== TRANSFORMATIONS ===== */
+#transformations{background:var(--bg2)}
+.transform-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem}
+.transform-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;overflow:hidden;transition:.35s}
+.transform-card:hover{border-color:var(--gold);transform:translateY(-5px)}
+.transform-img{display:flex;height:200px}
+.before,.after{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem}
+.before{background:linear-gradient(135deg,#1a1a1a,#222);border-right:1px solid rgba(255,215,0,.2)}
+.after{background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(0,207,255,.05))}
+.before span,.after span{font-size:.7rem;letter-spacing:2px;color:var(--gray);text-transform:uppercase}
+.before .icon,.after .icon{font-size:3rem}
+.transform-info{padding:1.5rem}
+.transform-info h3{font-size:1rem;font-weight:700;margin-bottom:.3rem}
+.transform-info p{font-size:.82rem;color:var(--gray)}
+.transform-tag{display:inline-block;margin-top:.7rem;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:var(--gold);font-size:.72rem;padding:3px 12px;border-radius:50px}
+
+/* ===== GALLERY ===== */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.gallery-item{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;overflow:hidden;cursor:pointer;transition:.35s;aspect-ratio:1}
+.gallery-item:hover{border-color:var(--gold);transform:scale(1.03)}
+.gallery-item-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;font-size:2.5rem}
+.gallery-item-inner p{font-size:.75rem;color:var(--gray)}
+
+/* ===== CONTACT ===== */
+#contact{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-info h3{font-size:1.5rem;font-weight:700;margin-bottom:1.5rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.contact-icon{width:46px;height:46px;background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-detail .label{font-size:.75rem;color:var(--gray);margin-bottom:.2rem}
+.contact-detail .val{font-size:.9rem;font-weight:500}
+.contact-form{background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;padding:2rem}
+.contact-form h3{font-size:1.3rem;font-weight:700;margin-bottom:1.5rem}
+.contact-form .form-group{margin-bottom:1.2rem}
+.contact-form input,.contact-form textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:13px 16px;color:var(--white);font-size:.88rem;font-family:'Inter',sans-serif;outline:none;transition:.3s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold)}
+.contact-form textarea{resize:vertical;min-height:120px}
+.social-links{display:flex;gap:.8rem;margin-top:1.5rem}
+.social-btn{width:44px;height:44px;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;transition:.3s;text-decoration:none}
+.social-btn:hover{border-color:var(--gold);background:rgba(255,215,0,.1)}
+
+/* ===== FOOTER ===== */
+footer{background:#080808;border-top:1px solid var(--glass-border);padding:3rem 5% 1.5rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem}
+.footer-brand .nav-logo{font-size:1.8rem;display:block;margin-bottom:1rem}
+.footer-brand p{color:var(--gray);font-size:.85rem;line-height:1.7}
+.footer-col h4{font-size:.85rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}
+.footer-col a{display:block;color:var(--gray);font-size:.83rem;text-decoration:none;margin-bottom:.6rem;transition:.3s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{color:var(--gray);font-size:.78rem}
+
+/* ===== MODALS ===== */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10000;align-items:center;justify-content:center;padding:1rem}
+.modal.open{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--glass-border);border-radius:24px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;padding:2.5rem;position:relative}
+.modal-box.wide{max-width:1100px}
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--white);width:34px;height:34px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s}
+.modal-close:hover{border-color:var(--gold);color:var(--gold)}
+.modal-title{font-size:1.5rem;font-weight:800;margin-bottom:.3rem}
+.modal-sub{color:var(--gray);font-size:.85rem;margin-bottom:2rem}
+
+/* ===== AUTH FORMS ===== */
+.auth-form .form-group{margin-bottom:1.2rem}
+.auth-form .form-group label{display:block;font-size:.83rem;color:var(--gray);margin-bottom:.5rem}
+.auth-form input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;color:var(--white);font-size:.9rem;font-family:'Inter',sans-serif;outline:none;transition:.3s}
+.auth-form input:focus{border-color:var(--gold)}
+.auth-form .btn{width:100%;justify-content:center;margin-top:.5rem}
+
+/* ===== MEMBER DASHBOARD ===== */
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.dash-greeting h2{font-size:1.5rem;font-weight:800}
+.dash-greeting p{color:var(--gray);font-size:.85rem}
+.member-id-badge{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);border-radius:12px;padding:.6rem 1.2rem;font-family:'Poppins',sans-serif;font-weight:700;color:var(--gold);font-size:.9rem;letter-spacing:2px}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;margin-bottom:2rem}
+.dash-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.3rem}
+.dash-card .d-label{font-size:.75rem;color:var(--gray);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:1px}
+.dash-card .d-value{font-size:1.4rem;font-weight:700;font-family:'Poppins',sans-serif}
+.dash-card .d-sub{font-size:.75rem;color:var(--gray);margin-top:.2rem}
+.status-active{color:var(--green)}
+.status-expiring{color:var(--orange)}
+.status-expired{color:var(--red)}
+.dash-sections{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.dash-section{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem}
+.dash-section h4{font-size:1rem;font-weight:700;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+.attendance-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.att-day{width:100%;aspect-ratio:1;border-radius:5px;font-size:.65rem;display:flex;align-items:center;justify-content:center;font-weight:600}
+.att-present{background:rgba(0,255,136,.2);border:1px solid rgba(0,255,136,.4);color:var(--green)}
+.att-absent{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--gray)}
+.notif-item{display:flex;align-items:flex-start;gap:.8rem;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.notif-item:last-child{border-bottom:none}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:.3rem}
+.notif-text{font-size:.82rem;color:var(--gray)}
+.notif-time{font-size:.72rem;color:rgba(160,160,160,.6);margin-top:.2rem}
+.payment-item{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.payment-item:last-child{border-bottom:none}
+.pay-plan{font-size:.85rem;font-weight:600}
+.pay-date{font-size:.75rem;color:var(--gray)}
+.pay-amount{font-weight:700;color:var(--gold)}
+.qr-container{text-align:center;padding:1rem}
+.qr-box{width:160px;height:160px;background:white;border-radius:12px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.qr-id{color:var(--gold);font-family:'Poppins',sans-serif;font-weight:700;letter-spacing:2px}
+.progress-bar-wrap{background:rgba(255,255,255,.05);border-radius:50px;height:8px;overflow:hidden;margin-top:.5rem}
+.progress-bar{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s}
+
+/* ===== ADMIN DASHBOARD ===== */
+.admin-layout{display:grid;grid-template-columns:240px 1fr;height:calc(100vh - 0px);overflow:hidden}
+.admin-sidebar{background:#0d0d0d;border-right:1px solid var(--glass-border);overflow-y:auto;padding:1.5rem 0}
+.admin-sidebar-logo{padding:0 1.5rem 1.5rem;border-bottom:1px solid var(--glass-border);margin-bottom:1rem}
+.sidebar-item{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.5rem;cursor:pointer;transition:.3s;font-size:.85rem;color:var(--gray);border-left:3px solid transparent}
+.sidebar-item:hover,.sidebar-item.active{color:var(--gold);background:rgba(255,215,0,.05);border-left-color:var(--gold)}
+.sidebar-item .icon{font-size:1rem;width:20px;text-align:center}
+.sidebar-section{padding:.5rem 1.5rem .3rem;font-size:.68rem;letter-spacing:2px;color:rgba(160,160,160,.5);text-transform:uppercase;margin-top:.5rem}
+.admin-content{overflow-y:auto;padding:2rem}
+.admin-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.admin-top h2{font-size:1.4rem;font-weight:800}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.2rem;margin-bottom:2rem}
+.admin-stat{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.3rem}
+.admin-stat .stat-icon{font-size:1.5rem;margin-bottom:.5rem}
+.admin-stat .stat-num{font-size:1.8rem;font-weight:900;font-family:'Poppins',sans-serif;color:var(--gold)}
+.admin-stat .stat-label{font-size:.75rem;color:var(--gray);margin-top:.2rem}
+.admin-table-wrap{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;overflow:hidden;margin-bottom:2rem}
+.admin-table-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.admin-table-header h3{font-size:1rem;font-weight:700}
+.search-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 14px;color:var(--white);font-size:.85rem;outline:none;transition:.3s;width:220px}
+.search-box:focus{border-color:var(--gold)}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{padding:.9rem 1.2rem;font-size:.75rem;font-weight:700;letter-spacing:1px;color:var(--gray);text-transform:uppercase;text-align:left;background:rgba(255,255,255,.02)}
+.admin-table td{padding:.9rem 1.2rem;font-size:.85rem;border-top:1px solid rgba(255,255,255,.04)}
+.admin-table tr:hover td{background:rgba(255,215,0,.03)}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:700}
+.badge-green{background:rgba(0,255,136,.15);color:var(--green);border:1px solid rgba(0,255,136,.3)}
+.badge-orange{background:rgba(255,140,0,.15);color:var(--orange);border:1px solid rgba(255,140,0,.3)}
+.badge-red{background:rgba(255,68,68,.15);color:var(--red);border:1px solid rgba(255,68,68,.3)}
+.action-btns{display:flex;gap:.5rem}
+.action-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.78rem;color:var(--gray);transition:.3s}
+.action-btn:hover{border-color:var(--gold);color:var(--gold)}
+.action-btn.del:hover{border-color:var(--red);color:var(--red)}
+.chart-container{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem}
+.chart-container h3{font-size:1rem;font-weight:700;margin-bottom:1.2rem}
+.bar-chart{display:flex;align-items:flex-end;gap:.5rem;height:140px;padding-bottom:.3rem}
+.bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(to top,var(--gold),var(--gold2));min-width:8px;transition:height 1s;position:relative;cursor:pointer}
+.bar:hover{opacity:.8}
+.bar-label{font-size:.65rem;color:var(--gray);text-align:center;margin-top:.3rem}
+.bar-chart-wrap{overflow-x:auto}
+.bar-labels{display:flex;gap:.5rem}
+.bar-labels .bar-label{flex:1;min-width:8px}
+.add-member-form{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.add-member-form .full{grid-column:1/-1}
+.add-member-form .form-group{display:flex;flex-direction:column;gap:.4rem}
+.add-member-form label{font-size:.8rem;color:var(--gray);font-weight:500}
+.add-member-form input,.add-member-form select{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:11px 14px;color:var(--white);font-size:.88rem;font-family:'Inter',sans-serif;outline:none;transition:.3s}
+.add-member-form input:focus,.add-member-form select:focus{border-color:var(--gold)}
+.add-member-form select option{background:#121212}
+.tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.tab{padding:9px 22px;border-radius:50px;font-size:.83rem;font-weight:600;cursor:pointer;border:1px solid var(--glass-border);color:var(--gray);background:transparent;transition:.3s;font-family:'Poppins',sans-serif}
+.tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border-color:transparent}
+.tab:hover:not(.active){border-color:var(--gold);color:var(--gold)}
+
+/* ===== PLANS / WORKOUT ===== */
+.workout-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:2rem;transition:.35s}
+.workout-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.workout-card h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.workout-card .level{font-size:.75rem;font-weight:600;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}
+.workout-card ul{list-style:none}
+.workout-card ul li{padding:.5rem 0;font-size:.85rem;color:var(--gray);border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;gap:.7rem}
+.workout-card ul li::before{content:'▸';color:var(--gold)}
+
+/* ===== DIET ===== */
+.diet-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:2rem;transition:.35s}
+.diet-card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.diet-card h3{font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.diet-card .goal{font-size:.75rem;color:var(--blue);font-weight:600;letter-spacing:1px;margin-bottom:1rem}
+.meal-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.83rem}
+.meal-name{color:var(--gray)}
+.meal-cal{color:var(--gold);font-weight:600}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.slide-left{opacity:0;transform:translateX(-40px);transition:opacity .7s,transform .7s}
+.slide-left.visible{opacity:1;transform:translateX(0)}
+.slide-right{opacity:0;transform:translateX(40px);transition:opacity .7s,transform .7s}
+.slide-right.visible{opacity:1;transform:translateX(0)}
+.scale-in{opacity:0;transform:scale(.9);transition:opacity .7s,transform .7s}
+.scale-in.visible{opacity:1;transform:scale(1)}
+
+/* ===== AI ASSISTANT ===== */
+#ai-fab{position:fixed;bottom:2rem;right:2rem;width:60px;height:60px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;z-index:9990;box-shadow:0 0 30px rgba(255,215,0,.5);border:none;transition:.3s}
+#ai-fab:hover{transform:scale(1.1);box-shadow:0 0 50px rgba(255,215,0,.7)}
+.ai-chat{display:none;position:fixed;bottom:6.5rem;right:2rem;width:340px;background:var(--bg2);border:1px solid var(--glass-border);border-radius:20px;z-index:9990;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ai-chat.open{display:block}
+.ai-chat-header{background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(0,207,255,.05));padding:1rem 1.2rem;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;gap.8rem}
+.ai-chat-header h4{font-size:.95rem;font-weight:700}
+.ai-chat-header p{font-size:.75rem;color:var(--gray)}
+.ai-messages{height:280px;overflow-y:auto;padding:1rem}
+.ai-msg{margin-bottom:.8rem;max-width:85%}
+.ai-msg.user{margin-left:auto;text-align:right}
+.ai-msg p{font-size:.82rem;padding:.7rem 1rem;border-radius:16px;display:inline-block}
+.ai-msg.bot p{background:rgba(255,255,255,.05);color:var(--gray)}
+.ai-msg.user p{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-weight:600}
+.ai-input-row{display:flex;gap:.5rem;padding:.8rem 1rem;border-top:1px solid var(--glass-border)}
+.ai-input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;color:var(--white);font-size:.83rem;outline:none;font-family:'Inter',sans-serif}
+.ai-input:focus{border-color:var(--gold)}
+.ai-send{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:10px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+
+/* ===== TOAST ===== */
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;font-weight:700;font-size:.9rem;padding:12px 28px;border-radius:50px;z-index:99999;transition:.4s;opacity:0;box-shadow:0 10px 30px rgba(255,215,0,.4)}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .admin-layout{grid-template-columns:1fr}
+  .admin-sidebar{display:none}
+  .about-grid,.contact-grid,.dash-sections{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-actions{display:none}
+  #hamburger{display:flex}
+  section{padding:60px 4%}
+  .hero-stats{gap:1.5rem}
+  .form-grid,.add-member-form{grid-template-columns:1fr}
+  .add-member-form .full{grid-column:unset}
+  .admin-stats{grid-template-columns:1fr 1fr}
+  .bmi-details{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-btns{gap:.7rem}
+  .btn{padding:12px 22px;font-size:.85rem}
+  .plans-grid{grid-template-columns:1fr}
+  .dash-sections{grid-template-columns:1fr}
+  .ai-chat{width:calc(100vw - 4rem)}
+}
+@media(max-width:480px){
+  .hero-title{font-size:3rem}
+  .section-title{font-size:1.8rem}
+  .admin-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">FORGE<span> FITNESS</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#membership">Plans</a></li>
+    <li><a href="#services">Programs</a></li>
+    <li><a href="#trainers">Trainers</a></li>
+    <li><a href="#bmi">BMI</a></li>
+    <li><a href="#transformations">Results</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-outline" onclick="openModal('member-login-modal')">Member Login</button>
+    <button class="btn btn-gold" onclick="openModal('admin-login-modal')">Admin</button>
+  </div>
+  <div id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <button id="mobile-close" onclick="toggleMobile()">✕</button>
+  <a href="#about" onclick="toggleMobile()">About</a>
+  <a href="#membership" onclick="toggleMobile()">Membership</a>
+  <a href="#services" onclick="toggleMobile()">Programs</a>
+  <a href="#trainers" onclick="toggleMobile()">Trainers</a>
+  <a href="#bmi" onclick="toggleMobile()">BMI</a>
+  <a href="#transformations" onclick="toggleMobile()">Results</a>
+  <a href="#gallery" onclick="toggleMobile()">Gallery</a>
+  <a href="#contact" onclick="toggleMobile()">Contact</a>
+  <button class="btn btn-outline" onclick="toggleMobile();openModal('member-login-modal')">Member Login</button>
+  <button class="btn btn-gold" onclick="toggleMobile();openModal('admin-login-modal')">Admin Login</button>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏆 PREMIUM FITNESS EXPERIENCE</div>
+    <h1 class="hero-title">FORGE<br>FITNESS</h1>
+    <p class="hero-sub">Forge Your Strength.<br>Transform Your Life.</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" onclick="openModal('register-modal')">🔥 Join Now</button>
+      <a href="#membership" class="btn btn-outline">View Plans</a>
+      <a href="#about" class="btn btn-outline" style="border-color:var(--blue);color:var(--blue)">Free Trial</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num counter" data-target="500">0</div><div>+</div><div class="stat-label">Members</div></div>
+      <div class="stat-item"><div class="stat-num counter" data-target="15">0</div><div>+</div><div class="stat-label">Trainers</div></div>
+      <div class="stat-item"><div class="stat-num counter" data-target="8">0</div><div>+</div><div class="stat-label">Years</div></div>
+      <div class="stat-item"><div class="stat-num counter" data-target="1000">0</div><div>+</div><div class="stat-label">Transformations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="fade-in">
+    <div class="section-title">About <span class="gold">Forge Fitness</span></div>
+    <div class="gold-line"></div>
+    <p class="section-sub">Where champions are made. Where limits are broken.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-text slide-left">
+      <h3>Who We Are</h3>
+      <p>Forge Fitness is a premium luxury gym dedicated to transforming ordinary people into extraordinary athletes. Founded with a singular vision — to create an environment where every rep, every set, every drop of sweat builds toward your greatest version.</p>
+      <h3>Our Mission</h3>
+      <p>To provide world-class fitness infrastructure, certified expert coaching, and a motivating community that fuels unstoppable progress for every member.</p>
+      <h3>Our Vision</h3>
+      <p>To become the most sought-after fitness destination in India — where science meets steel, and dedication meets excellence.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
+        <button class="btn btn-gold" onclick="openModal('register-modal')">Join Us Today</button>
+        <a href="#contact" class="btn btn-outline">Get Free Trial</a>
+      </div>
+    </div>
+    <div class="slide-right">
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1.2rem;color:var(--gold)">🏋️ World-Class Facilities</h3>
+      <div class="facilities-grid">
+        <div class="facility-item"><div class="facility-icon">🏋️</div><p>Premium Machines</p></div>
+        <div class="facility-item"><div class="facility-icon">💪</div><p>Strength Zone</p></div>
+        <div class="facility-item"><div class="facility-icon">🏃</div><p>Cardio Zone</p></div>
+        <div class="facility-item"><div class="facility-icon">⚡</div><p>Functional Training</p></div>
+        <div class="facility-item"><div class="facility-icon">🔥</div><p>CrossFit</p></div>
+        <div class="facility-item"><div class="facility-icon">🥊</div><p>Bodybuilding</p></div>
+        <div class="facility-item"><div class="facility-icon">🧘</div><p>Powerlifting</p></div>
+        <div class="facility-item"><div class="facility-icon">👤</div><p>Personal Trainer</p></div>
+        <div class="facility-item"><div class="facility-icon">🔐</div><p>Locker Room</p></div>
+        <div class="facility-item"><div class="facility-icon">💧</div><p>Drinking Water</p></div>
+        <div class="facility-item"><div class="facility-icon">📶</div><p>High-Speed Wi-Fi</p></div>
+        <div class="facility-item"><div class="facility-icon">🛁</div><p>Steam Bath</p></div>
+        <div class="facility-item"><div class="facility-icon">📹</div><p>24/7 CCTV</p></div>
+        <div class="facility-item"><div class="facility-icon">🅿️</div><p>Free Parking</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="fade-in">
+    <div class="section-title">Our <span class="gold">Programs</span></div>
+    <div class="gold-line"></div>
+    <p class="section-sub">Tailored training for every goal, every body, every level.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in"><div class="service-icon">🔥</div><h3>Weight Loss</h3><p>Burn fat, not muscle. Science-backed protocols for real results.</p></div>
+    <div class="service-card fade-in"><div class="service-icon">💪</div><h3>Muscle Gain</h3><p>Progressive overload strategies to pack on lean mass effectively.</p></div>
+    <div class="service-card fade-in"><div class="service-icon">⚡</div><h3>Strength Training</h3><p>Compound lifts and periodization for raw power development.</p></div>
+    <div class="service-card fade-in"><div class="service-icon">🏆</div><h3>Bodybuilding</h3><p>Sculpt the perfect physique with elite bodybuilding techniques.</p></div>
+    <div class="service-card fade-in"><div class="service-icon">❤️</div><h3>Cardio</h3><p>Improve endurance and heart health with structured cardio plans.</p></div>
+    <div class="service-card fade-in"><div class="service-icon">🔗</div><h3>CrossFit</h3><p>High-intensity functional movements for elite conditioning.</p></div>
+    <div class="service-card fade-in"><div class="service-icon">⚡</div><h3>HIIT</h3><p>Maximum calorie burn in minimum time with interval training.</p></div>
+    <div class="service-card fade-in"><div class="service-icon">🤸</div><h3>Functional Training</h3><p>Move better, live stronger with real-world movement patterns.</p></div>
+    <div class="service-card fade-in"><div class="service-icon">🎯</div><h3>Personal Training</h3><p>1-on-1 coaching with certified trainers for accelerated results.</p></div>
+    <div class="service-card fade-in"><div class="service-icon">🥗</div><h3>Nutrition Coaching</h3><p>Personalized diet plans to fuel your performance and recovery.</p></div>
+  </div>
+</section>
+
+<!-- ===== MEMBERSHIP ===== -->
+<section id="membership" style="background:var(--bg2)">
+  <div class="fade-in">
+    <div class="section-title">Membership <span class="gold">Plans</span></div>
+    <div class="gold-line"></div>
+    <p class="section-sub">Choose the plan that powers your transformation.</p>
+  </div>
+  <div class="plans-grid">
+    <div class="plan-card scale-in">
+      <div class="plan-name">Monthly</div>
+      <div class="plan-price">₹1,000</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Unlimited Gym Access</li>
+        <li>Cardio Area</li>
+        <li>Strength Training Zone</li>
+        <li>Locker Facility</li>
+        <li>Free Fitness Assessment</li>
+      </ul>
+      <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="openModal('register-modal')">Join Monthly</button>
+    </div>
+    <div class="plan-card popular scale-in">
+      <div class="plan-badge">⭐ MOST POPULAR</div>
+      <div class="plan-name">Quarterly</div>
+      <div class="plan-price">₹2,500</div>
+      <div class="plan-period">per 3 months</div>
+      <ul class="plan-features">
+        <li>Everything in Monthly</li>
+        <li>Custom Workout Plan</li>
+        <li>Diet Consultation</li>
+        <li>Progress Tracking</li>
+        <li>Priority Support</li>
+      </ul>
+      <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openModal('register-modal')">Join Quarterly</button>
+    </div>
+    <div class="plan-card best scale-in">
+      <div class="plan-badge blue-badge">🏆 BEST VALUE</div>
+      <div class="plan-name">Yearly</div>
+      <div class="plan-price" style="color:var(--blue)">₹10,000</div>
+      <div class="plan-period">per year</div>
+      <ul class="plan-features">
+        <li>Unlimited Gym Access</li>
+        <li>Premium Support</li>
+        <li>Personal Workout Plan</li>
+        <li>Custom Diet Plan</li>
+        <li>Full Body Analysis</li>
+        <li>Exclusive Member Benefits</li>
+        <li>Special Events Access</li>
+      </ul>
+      <button class="btn btn-blue" style="width:100%;justify-content:center" onclick="openModal('register-modal')">Join Yearly</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRAINERS ===== -->
+<section id="trainers">
+  <div class="fade-in">
+    <div class="section-title">Meet Our <span class="gold">Trainers</span></div>
+    <div class="gold-line"></div>
+    <p class="section-sub">Certified experts dedicated to your transformation journey.</p>
+  </div>
+  <div class="trainers-grid">
+    <div class="trainer-card fade-in">
+      <div class="trainer-avatar">💪</div>
+      <div class="trainer-info">
+        <h3>Arjun Sharma</h3>
+        <div class="trainer-spec">Bodybuilding & Strength</div>
+        <div class="trainer-exp">8 Years Experience • ISSA Certified</div>
+        <div class="trainer-actions">
+          <button class="btn btn-gold" style="font-size:.75rem;padding:9px" onclick="showToast('Session booked with Arjun!')">Book Session</button>
+          <a href="https://wa.me/919999999999" class="btn btn-outline" style="font-size:.75rem;padding:9px">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="trainer-card fade-in">
+      <div class="trainer-avatar">🏃</div>
+      <div class="trainer-info">
+        <h3>Priya Menon</h3>
+        <div class="trainer-spec">Cardio & Weight Loss</div>
+        <div class="trainer-exp">6 Years Experience • ACE Certified</div>
+        <div class="trainer-actions">
+          <button class="btn btn-gold" style="font-size:.75rem;padding:9px" onclick="showToast('Session booked with Priya!')">Book Session</button>
+          <a href="https://wa.me/919999999998" class="btn btn-outline" style="font-size:.75rem;padding:9px">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="trainer-card fade-in">
+      <div class="trainer-avatar">⚡</div>
+      <div class="trainer-info">
+        <h3>Vikram Nair</h3>
+        <div class="trainer-spec">CrossFit & HIIT</div>
+        <div class="trainer-exp">5 Years Experience • CrossFit L2</div>
+        <div class="trainer-actions">
+          <button class="btn btn-gold" style="font-size:.75rem;padding:9px" onclick="showToast('Session booked with Vikram!')">Book Session</button>
+          <a href="https://wa.me/919999999997" class="btn btn-outline" style="font-size:.75rem;padding:9px">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="trainer-card fade-in">
+      <div class="trainer-avatar">🥗</div>
+      <div class="trainer-info">
+        <h3>Sneha Pillai</h3>
+        <div class="trainer-spec">Nutrition & Diet</div>
+        <div class="trainer-exp">7 Years Experience • Certified Nutritionist</div>
+        <div class="trainer-actions">
+          <button class="btn btn-gold" style="font-size:.75rem;padding:9px" onclick="showToast('Session booked with Sneha!')">Book Session</button>
+          <a href="https://wa.me/919999999996" class="btn btn-outline" style="font-size:.75rem;padding:9px">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BMI CALCULATOR ===== -->
+<section id="bmi" style="background:var(--bg2)">
+  <div class="fade-in">
+    <div class="section-title">BMI <span class="gold">Calculator</span></div>
+    <div class="gold-line"></div>
+    <p class="section-sub">Know your body. Track your progress. Own your transformation.</p>
+  </div>
+  <div class="bmi-container">
+    <div class="bmi-form fade-in">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="bmi-age" placeholder="e.g. 25" min="10" max="100">
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="bmi-gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Height (cm)</label>
+          <input type="number" id="bmi-height" placeholder="e.g. 175" min="100" max="250">
+        </div>
+        <div class="form-group">
+          <label>Weight (kg)</label>
+          <input type="number" id="bmi-weight" placeholder="e.g. 70" min="30" max="300">
+        </div>
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="calcBMI()">Calculate BMI</button>
+      <div id="bmi-result" class="bmi-result hidden">
+        <div class="bmi-value" id="bmi-num">--</div>
+        <div class="bmi-category" id="bmi-cat"></div>
+        <div class="bmi-details">
+          <div class="bmi-detail-item"><div class="label">Calories/Day</div><div class="value" id="bmi-cal">--</div></div>
+          <div class="bmi-detail-item"><div class="label">Protein/Day</div><div class="value" id="bmi-protein">--</div></div>
+          <div class="bmi-detail-item"><div class="label">Suggested Workout</div><div class="value" id="bmi-workout">--</div></div>
+          <div class="bmi-detail-item"><div class="label">Diet Focus</div><div class="value" id="bmi-diet">--</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKOUT PLANS ===== -->
+<section id="workout-plans">
+  <div class="fade-in">
+    <div class="section-title">Workout <span class="gold">Plans</span></div>
+    <div class="gold-line"></div>
+    <p class="section-sub">Structured programs designed to deliver maximum results.</p>
+  </div>
+  <div class="tabs" style="justify-content:center">
+    <button class="tab active" onclick="filterWorkout('all',this)">All</button>
+    <button class="tab" onclick="filterWorkout('beginner',this)">Beginner</button>
+    <button class="tab" onclick="filterWorkout('intermediate',this)">Intermediate</button>
+    <button class="tab" onclick="filterWorkout('advanced',this)">Advanced</button>
+  </div>
+  <div class="services-grid" id="workout-grid">
+    <div class="workout-card fade-in" data-level="beginner">
+      <div class="level">🌱 Beginner</div><h3>Full Body Starter</h3>
+      <ul><li>Bodyweight Squats 3×15</li><li>Push-ups 3×10</li><li>Dumbbell Rows 3×12</li><li>Plank 3×30s</li><li>Jumping Jacks 3×20</li></ul>
+    </div>
+    <div class="workout-card fade-in" data-level="beginner">
+      <div class="level">🌱 Beginner</div><h3>Weight Loss Start</h3>
+      <ul><li>Treadmill 20 min</li><li>Cycling 15 min</li><li>Light Squats 3×12</li><li>Lat Pulldown 3×10</li><li>Core Circuit</li></ul>
+    </div>
+    <div class="workout-card fade-in" data-level="intermediate">
+      <div class="level">⚡ Intermediate</div><h3>Push Pull Legs</h3>
+      <ul><li>Bench Press 4×10</li><li>Deadlift 4×8</li><li>Squat 4×10</li><li>Shoulder Press 3×12</li><li>Pull-ups 3×8</li></ul>
+    </div>
+    <div class="workout-card fade-in" data-level="intermediate">
+      <div class="level">⚡ Intermediate</div><h3>Upper Lower Split</h3>
+      <ul><li>Chest Press 4×10</li><li>Rows 4×10</li><li>Squats 4×8</li><li>Leg Press 4×12</li><li>Core Work</li></ul>
+    </div>
+    <div class="workout-card fade-in" data-level="advanced">
+      <div class="level">🔥 Advanced</div><h3>Bodybuilding Split</h3>
+      <ul><li>Incline Bench 5×6</li><li>Weighted Pull-ups 5×6</li><li>Front Squat 5×5</li><li>Romanian Deadlift 4×8</li><li>Cable Flyes 4×15</li></ul>
+    </div>
+    <div class="workout-card fade-in" data-level="advanced">
+      <div class="level">🔥 Advanced</div><h3>Powerlifting Peak</h3>
+      <ul><li>Squat 6×3 (90%)</li><li>Bench 6×3 (90%)</li><li>Deadlift 5×2 (92%)</li><li>Accessory Work</li><li>Mobility Protocol</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DIET PLANS ===== -->
+<section id="diet-plans" style="background:var(--bg2)">
+  <div class="fade-in">
+    <div class="section-title">Diet <span class="blue">Plans</span></div>
+    <div class="gold-line" style="background:linear-gradient(90deg,var(--blue),#0080FF)"></div>
+    <p class="section-sub">Fuel your performance. Accelerate your recovery. Maximize your gains.</p>
+  </div>
+  <div class="services-grid">
+    <div class="diet-card fade-in">
+      <div class="goal">🔥 WEIGHT LOSS</div><h3>Cut Plan — 1800 kcal</h3>
+      <div class="meal-row"><span class="meal-name">Breakfast — Oats + Egg Whites</span><span class="meal-cal">400</span></div>
+      <div class="meal-row"><span class="meal-name">Lunch — Chicken + Brown Rice</span><span class="meal-cal">550</span></div>
+      <div class="meal-row"><span class="meal-name">Snack — Greek Yogurt</span><span class="meal-cal">180</span></div>
+      <div class="meal-row"><span class="meal-name">Dinner — Fish + Salad</span><span class="meal-cal">480</span></div>
+      <div class="meal-row"><span class="meal-name">Pre-Workout — Banana</span><span class="meal-cal">90</span></div>
+    </div>
+    <div class="diet-card fade-in">
+      <div class="goal">💪 MUSCLE GAIN</div><h3>Bulk Plan — 3200 kcal</h3>
+      <div class="meal-row"><span class="meal-name">Breakfast — 6 Eggs + Toast</span><span class="meal-cal">650</span></div>
+      <div class="meal-row"><span class="meal-name">Lunch — Mutton + Rice</span><span class="meal-cal">900</span></div>
+      <div class="meal-row"><span class="meal-name">Snack — Whey Shake + Nuts</span><span class="meal-cal">450</span></div>
+      <div class="meal-row"><span class="meal-name">Dinner — Chicken + Pasta</span><span class="meal-cal">800</span></div>
+      <div class="meal-row"><span class="meal-name">Pre-Sleep — Casein Shake</span><span class="meal-cal">400</span></div>
+    </div>
+    <div class="diet-card fade-in">
+      <div class="goal">🥗 VEGETARIAN</div><h3>Plant Power — 2400 kcal</h3>
+      <div class="meal-row"><span class="meal-name">Breakfast — Paneer Scramble</span><span class="meal-cal">500</span></div>
+      <div class="meal-row"><span class="meal-name">Lunch — Dal + Roti + Curd</span><span class="meal-cal">650</span></div>
+      <div class="meal-row"><span class="meal-name">Snack — Soy Milk + Fruits</span><span class="meal-cal">300</span></div>
+      <div class="meal-row"><span class="meal-name">Dinner — Rajma + Brown Rice</span><span class="meal-cal">600</span></div>
+      <div class="meal-row"><span class="meal-name">Whey Protein Shake</span><span class="meal-cal">200</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRANSFORMATIONS ===== -->
+<section id="transformations">
+  <div class="fade-in">
+    <div class="section-title">Real <span class="gold">Transformations</span></div>
+    <div class="gold-line"></div>
+    <p class="section-sub">1000+ lives changed. Thousands more in progress.</p>
+  </div>
+  <div class="transform-grid">
+    <div class="transform-card fade-in">
+      <div class="transform-img">
+        <div class="before"><span>Before</span><div class="icon">😔</div><small style="font-size:.7rem;color:var(--gray)">92 kg</small></div>
+        <div class="after"><span>After</span><div class="icon">💪</div><small style="font-size:.7rem;color:var(--gold)">72 kg</small></div>
+      </div>
+      <div class="transform-info"><h3>Rahul K.</h3><p>Lost 20kg in 5 months with Forge Fitness training & nutrition protocol.</p><span class="transform-tag">Weight Loss</span></div>
+    </div>
+    <div class="transform-card fade-in">
+      <div class="transform-img">
+        <div class="before"><span>Before</span><div class="icon">🙁</div><small style="font-size:.7rem;color:var(--gray)">58 kg</small></div>
+        <div class="after"><span>After</span><div class="icon">🏆</div><small style="font-size:.7rem;color:var(--gold)">72 kg</small></div>
+      </div>
+      <div class="transform-info"><h3>Ananya S.</h3><p>Gained 14kg of lean muscle in 8 months following the Forge Fitness bulk program.</p><span class="transform-tag">Muscle Gain</span></div>
+    </div>
+    <div class="transform-card fade-in">
+      <div class="transform-img">
+        <div class="before"><span>Before</span><div class="icon">😤</div><small style="font-size:.7rem;color:var(--gray)">105 kg</small></div>
+        <div class="after"><span>After</span><div class="icon">⚡</div><small style="font-size:.7rem;color:var(--gold)">83 kg</small></div>
+      </div>
+      <div class="transform-info"><h3>Suresh M.</h3><p>Dropped 22kg and reversed pre-diabetes in 6 months. Life-changing journey.</p><span class="transform-tag">Weight Loss</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" style="background:var(--bg2)">
+  <div class="fade-in">
+    <div class="section-title">Our <span class="gold">Gallery</span></div>
+    <div class="gold-line"></div>
+    <p class="section-sub">A glimpse inside the forge.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item fade-in"><div class="gallery-item-inner">🏋️<p>Strength Zone</p></div></div>
+    <div class="gallery-item fade-in"><div class="gallery-item-inner">🏃<p>Cardio Area</p></div></div>
+    <div class="gallery-item fade-in"><div class="gallery-item-inner">⚡<p>CrossFit Box</p></div></div>
+    <div class="gallery-item fade-in"><div class="gallery-item-inner">💪<p>Free Weights</p></div></div>
+    <div class="gallery-item fade-in"><div class="gallery-item-inner">🧘<p>Yoga Studio</p></div></div>
+    <div class="gallery-item fade-in"><div class="gallery-item-inner">🛁<p>Steam Room</p></div></div>
+    <div class="gallery-item fade-in"><div class="gallery-item-inner">🥊<p>Boxing</p></div></div>
+    <div class="gallery-item fade-in"><div class="gallery-item-inner">🏆<p>Events</p></div></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="fade-in">
+    <div class="section-title">Get In <span class="gold">Touch</span></div>
+    <div class="gold-line"></div>
+    <p class="section-sub">We're here to help you start your fitness journey.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="slide-left">
+      <h3>Contact Information</h3>
+      <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-detail"><div class="label">Address</div><div class="val">123 Fitness Boulevard, Premium District, Chennai — 600001</div></div></div>
+      <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-detail"><div class="label">Phone</div><div class="val">+91 99999 00000</div></div></div>
+      <div class="contact-item"><div class="contact-icon">💬</div><div class="contact-detail"><div class="label">WhatsApp</div><div class="val">+91 99999 00001</div></div></div>
+      <div class="contact-item"><div class="contact-icon">✉️</div><div class="contact-detail"><div class="label">Email</div><div class="val">hello@forgefitness.in</div></div></div>
+      <div class="contact-item"><div class="contact-icon">🕐</div><div class="contact-detail"><div class="label">Working Hours</div><div class="val">Mon–Sat: 5:00 AM – 11:00 PM<br>Sunday: 6:00 AM – 9:00 PM</div></div></div>
+      <div class="social-links">
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">👍</a>
+        <a href="#" class="social-btn">🐦</a>
+        <a href="#" class="social-btn">▶️</a>
+      </div>
+    </div>
+    <div class="contact-form slide-right">
+      <h3>Send a Message</h3>
+      <div class="form-group"><label>Full Name</label><input type="text" id="contact-name" placeholder="Your full name"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="contact-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="contact-phone" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="form-group"><label>Message</label><textarea id="contact-message" placeholder="How can we help you?"></textarea></div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="submitContactForm()">Send Message ✉️</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">FORGE<span> FITNESS</span></span>
+      <p>Premium luxury gym dedicated to transforming ordinary people into extraordinary athletes. Forge your strength. Transform your life.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#about">About Us</a>
+      <a href="#services">Programs</a>
+      <a href="#membership">Membership</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <a href="#bmi">BMI Calculator</a>
+      <a href="#workout-plans">Workout Plans</a>
+      <a href="#diet-plans">Diet Plans</a>
+      <a href="#transformations">Transformations</a>
+    </div>
+    <div class="footer-col">
+      <h4>Account</h4>
+      <a href="#" onclick="openModal('member-login-modal')">Member Login</a>
+      <a href="#" onclick="openModal('admin-login-modal')">Admin Login</a>
+      <a href="#" onclick="openModal('register-modal')">Join Now</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Forge Fitness. All rights reserved.</p>
+    <p style="color:var(--gold);font-weight:600">Forge Your Strength 🔥</p>
+  </div>
+</footer>
+
+<!-- ===== AI FAB ===== -->
+<button id="ai-fab" onclick="toggleAI()">🤖</button>
+<div class="ai-chat" id="ai-chat">
+  <div class="ai-chat-header">
+    <div>
+      <h4>🤖 Forge AI Trainer</h4>
+      <p>Your 24/7 fitness assistant</p>
+    </div>
+  </div>
+  <div class="ai-messages" id="ai-messages">
+    <div class="ai-msg bot"><p>Hey! I'm your Forge Fitness AI trainer. Ask me about workouts, diet, supplements, or anything fitness! 💪</p></div>
+  </div>
+  <div class="ai-input-row">
+    <input class="ai-input" id="ai-input" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter')sendAI()">
+    <button class="ai-send" onclick="sendAI()">➤</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast"></div>
+
+<!-- ===== MEMBER LOGIN MODAL ===== -->
+<div class="modal" id="member-login-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('member-login-modal')">✕</button>
+    <div class="modal-title">Member <span class="gold">Login</span></div>
+    <div class="modal-sub">Access your personal fitness dashboard</div>
+    <div id="member-login-form">
+      <div class="auth-form">
+        <div class="form-group"><label>Email / Member ID</label><input type="text" id="member-email" placeholder="member@email.com or FF-001"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="member-pass" placeholder="••••••••"></div>
+        <button class="btn btn-gold" onclick="memberLogin()">Login to Dashboard</button>
+        <p style="text-align:center;margin-top:1rem;color:var(--gray);font-size:.82rem">Don't have an account? <a href="#" style="color:var(--gold)" onclick="closeModal('member-login-modal');openModal('register-modal')">Join Now</a></p>
+        <p style="text-align:center;margin-top:.5rem;font-size:.75rem;color:var(--gray)">Use the password you registered with</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER MODAL ===== -->
+<div class="modal" id="register-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('register-modal')">✕</button>
+    <div class="modal-title">Join <span class="gold">Forge Fitness</span></div>
+    <div class="modal-sub">Start your transformation today</div>
+    <div class="auth-form">
+      <div class="form-group"><label>Full Name</label><input type="text" id="reg-name" placeholder="Your full name"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="reg-phone" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="form-group"><label>Membership Plan</label>
+        <select id="reg-plan" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;color:var(--white);font-size:.9rem;outline:none">
+          <option value="monthly" style="background:#121212">Monthly — ₹1,000</option>
+          <option value="quarterly" style="background:#121212">Quarterly — ₹2,500</option>
+          <option value="yearly" style="background:#121212">Yearly — ₹10,000</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Password</label><input type="password" id="reg-pass" placeholder="Create a password"></div>
+      <button class="btn btn-gold" onclick="registerMember()">🔥 Join Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MEMBER DASHBOARD MODAL ===== -->
+<div class="modal" id="member-dashboard-modal">
+  <div class="modal-box wide">
+    <button class="modal-close" onclick="closeModal('member-dashboard-modal')">✕</button>
+    <div class="dash-header">
+      <div class="dash-greeting">
+        <h2>Welcome back, <span class="gold" id="dash-name">Member</span>! 💪</h2>
+        <p id="dash-date">Your fitness journey continues</p>
+      </div>
+      <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
+        <div class="member-id-badge" id="dash-id">FF-001</div>
+        <button class="btn btn-gold" style="font-size:.8rem;padding:9px 18px" onclick="openModal('renew-modal')">Renew Membership</button>
+        <button class="btn btn-outline" style="font-size:.8rem;padding:9px 18px" onclick="memberLogout()">Logout</button>
+      </div>
+    </div>
+    <!-- Status notification -->
+    <div id="expiry-alert" style="background:rgba(255,140,0,.1);border:1px solid rgba(255,140,0,.4);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem;font-size:.85rem">
+      <span>⚠️</span><span id="expiry-msg">Your membership expires in 7 days. <a href="#" style="color:var(--gold);font-weight:700" onclick="openModal('renew-modal')">Renew Now →</a></span>
+    </div>
+    <!-- Dashboard cards -->
+    <div class="dash-grid">
+      <div class="dash-card"><div class="d-label">Plan</div><div class="d-value gold">Quarterly</div><div class="d-sub">3 Month Premium</div></div>
+      <div class="dash-card"><div class="d-label">Status</div><div class="d-value status-expiring">⚠️ Expiring</div><div class="d-sub">7 days left</div></div>
+      <div class="dash-card"><div class="d-label">Expiry Date</div><div class="d-value" style="font-size:1rem" id="dash-expiry">Jul 06, 2025</div></div>
+      <div class="dash-card"><div class="d-label">Attendance</div><div class="d-value">22 <span style="font-size:.9rem">days</span></div><div class="d-sub">This month</div></div>
+      <div class="dash-card"><div class="d-label">Body Weight</div><div class="d-value">78 <span style="font-size:.9rem">kg</span></div><div class="d-sub">Last updated today</div></div>
+      <div class="dash-card"><div class="d-label">Water Intake</div><div class="d-value">2.4 <span style="font-size:.9rem">L</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:60%"></div></div></div>
+    </div>
+    <!-- QR Code -->
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start;margin-bottom:1.5rem;flex-wrap:wrap">
+      <div class="glass-card" style="padding:1.5rem;text-align:center;min-width:200px">
+        <div style="font-size:.75rem;color:var(--gray);margin-bottom:.8rem;letter-spacing:2px">QR ATTENDANCE</div>
+        <div class="qr-box" id="qr-display">
+          <canvas id="member-qr" width="140" height="140"></canvas>
+        </div>
+        <div class="qr-id" id="qr-id-text">FF-001</div>
+        <p style="font-size:.72rem;color:var(--gray);margin-top:.4rem">Scan at gym entrance</p>
+      </div>
+      <div>
+        <div class="dash-sections" style="grid-template-columns:1fr 1fr">
+          <div class="dash-section">
+            <h4>📅 This Month's Attendance</h4>
+            <div class="attendance-grid" id="att-grid"></div>
+          </div>
+          <div class="dash-section">
+            <h4>🔔 Notifications</h4>
+            <div id="notif-list">
+              <div class="notif-item"><div class="notif-dot"></div><div><div class="notif-text">Membership expires in 7 days</div><div class="notif-time">Today</div></div></div>
+              <div class="notif-item"><div class="notif-dot" style="background:var(--blue)"></div><div><div class="notif-text">New workout plan assigned by Arjun</div><div class="notif-time">2 days ago</div></div></div>
+              <div class="notif-item"><div class="notif-dot" style="background:var(--green)"></div><div><div class="notif-text">22 attendance days this month 🏆</div><div class="notif-time">1 week ago</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-section" style="margin-top:1.5rem">
+          <h4>💳 Payment History</h4>
+          <div class="payment-item"><div><div class="pay-plan">Quarterly Plan</div><div class="pay-date">Mar 01, 2025</div></div><div class="pay-amount">₹2,500</div></div>
+          <div class="payment-item"><div><div class="pay-plan">Quarterly Plan</div><div class="pay-date">Dec 01, 2024</div></div><div class="pay-amount">₹2,500</div></div>
+          <div class="payment-item"><div><div class="pay-plan">Monthly Plan</div><div class="pay-date">Nov 01, 2024</div></div><div class="pay-amount">₹1,000</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN LOGIN ===== -->
+<div class="modal" id="admin-login-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('admin-login-modal')">✕</button>
+    <div class="modal-title">Admin <span class="gold">Login</span></div>
+    <div class="modal-sub">Secure access to gym management system</div>
+    <div class="auth-form">
+      <div class="form-group"><label>Admin Email</label><input type="text" id="admin-user" placeholder="admin@forgefitness.in"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="admin-pass" placeholder="••••••••"></div>
+      <button class="btn btn-gold" onclick="adminLogin()">Login to Admin Panel</button>
+      <p style="text-align:center;margin-top:.8rem;font-size:.75rem;color:var(--gray)">Default: set in backend .env (ADMIN_EMAIL / ADMIN_PASSWORD)</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+<div class="modal" id="admin-dashboard-modal">
+  <div class="modal-box wide" style="max-width:1200px;padding:0;overflow:hidden;height:90vh;display:flex;flex-direction:column">
+    <button class="modal-close" onclick="closeModal('admin-dashboard-modal');adminLogout()" style="top:.7rem;right:.7rem;z-index:10">✕</button>
+    <div class="admin-layout" style="height:100%;overflow:hidden">
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <div class="admin-sidebar-logo"><div class="nav-logo" style="font-size:1.1rem">FORGE<span> FITNESS</span></div><p style="font-size:.72rem;color:var(--gray);margin-top:.2rem">Admin Panel</p></div>
+        <div class="sidebar-section">Overview</div>
+        <div class="sidebar-item active" onclick="showAdminPanel('dashboard',this)"><span class="icon">📊</span>Dashboard</div>
+        <div class="sidebar-section">Members</div>
+        <div class="sidebar-item" onclick="showAdminPanel('members',this)"><span class="icon">👥</span>All Members</div>
+        <div class="sidebar-item" onclick="showAdminPanel('add-member',this)"><span class="icon">➕</span>Add Member</div>
+        <div class="sidebar-item" onclick="showAdminPanel('attendance',this)"><span class="icon">📋</span>Attendance</div>
+        <div class="sidebar-section">Finance</div>
+        <div class="sidebar-item" onclick="showAdminPanel('payments',this)"><span class="icon">💳</span>Payments</div>
+        <div class="sidebar-item" onclick="showAdminPanel('analytics',this)"><span class="icon">📈</span>Analytics</div>
+        <div class="sidebar-section">Content</div>
+        <div class="sidebar-item" onclick="showAdminPanel('trainers-admin',this)"><span class="icon">💪</span>Trainers</div>
+        <div class="sidebar-item" onclick="showAdminPanel('settings',this)"><span class="icon">⚙️</span>Settings</div>
+      </div>
+      <!-- Content -->
+      <div class="admin-content" id="admin-content">
+        <!-- Dashboard Panel -->
+        <div id="panel-dashboard">
+          <div class="admin-top">
+            <h2>📊 Dashboard Overview</h2>
+            <div style="display:flex;gap:.7rem">
+              <button class="btn btn-outline" style="font-size:.8rem;padding:9px 16px" onclick="showToast('Data exported to Excel!')">Export Excel</button>
+              <button class="btn btn-gold" style="font-size:.8rem;padding:9px 16px" onclick="showToast('PDF report generated!')">Export PDF</button>
+            </div>
+          </div>
+          <div class="admin-stats">
+            <div class="admin-stat"><div class="stat-icon">👥</div><div class="stat-num">247</div><div class="stat-label">Total Members</div></div>
+            <div class="admin-stat"><div class="stat-icon">✅</div><div class="stat-num" style="color:var(--green)">198</div><div class="stat-label">Active Members</div></div>
+            <div class="admin-stat"><div class="stat-icon">⚠️</div><div class="stat-num" style="color:var(--orange)">31</div><div class="stat-label">Expiring Soon</div></div>
+            <div class="admin-stat"><div class="stat-icon">❌</div><div class="stat-num" style="color:var(--red)">18</div><div class="stat-label">Expired</div></div>
+            <div class="admin-stat"><div class="stat-icon">📅</div><div class="stat-num">89</div><div class="stat-label">Today's Attendance</div></div>
+            <div class="admin-stat"><div class="stat-icon">💰</div><div class="stat-num">₹1.8L</div><div class="stat-label">Monthly Revenue</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+            <div class="chart-container">
+              <h3>📈 Monthly Revenue (₹)</h3>
+              <div class="bar-chart-wrap">
+                <div class="bar-chart" id="revenue-chart"></div>
+                <div class="bar-labels" id="revenue-labels"></div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <h3>👥 Membership Distribution</h3>
+              <div style="display:flex;flex-direction:column;gap:.8rem;margin-top:.5rem">
+                <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem"><span>Monthly</span><span class="gold">82 members</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:33%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem"><span>Quarterly</span><span class="gold">112 members</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:45%;background:linear-gradient(90deg,var(--blue),#0080FF)"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.3rem"><span>Yearly</span><span class="gold">53 members</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:22%;background:linear-gradient(90deg,var(--green),#00AA55)"></div></div></div>
+              </div>
+              <div style="margin-top:1.5rem">
+                <h3 style="margin-bottom:.8rem">⚤ Gender Ratio</h3>
+                <div style="display:flex;gap:1rem">
+                  <div style="flex:1;text-align:center;background:rgba(0,207,255,.05);border:1px solid rgba(0,207,255,.2);border-radius:12px;padding:1rem"><div style="font-size:1.5rem;font-weight:900;color:var(--blue)">68%</div><div style="font-size:.78rem;color:var(--gray)">Male</div></div>
+                  <div style="flex:1;text-align:center;background:rgba(255,215,0,.05);border:1px solid rgba(255,215,0,.2);border-radius:12px;padding:1rem"><div style="font-size:1.5rem;font-weight:900;color:var(--gold)">32%</div><div style="font-size:.78rem;color:var(--gray)">Female</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Recent Payments -->
+          <div class="admin-table-wrap">
+            <div class="admin-table-header"><h3>💳 Recent Payments</h3></div>
+            <table class="admin-table">
+              <thead><tr><th>Member</th><th>Plan</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Rahul Kumar</td><td>Quarterly</td><td class="gold" style="font-weight:700">₹2,500</td><td>Jun 28, 2025</td><td><span class="status-badge badge-green">Paid</span></td></tr>
+                <tr><td>Ananya Singh</td><td>Yearly</td><td class="gold" style="font-weight:700">₹10,000</td><td>Jun 27, 2025</td><td><span class="status-badge badge-green">Paid</span></td></tr>
+                <tr><td>Vijay Mohan</td><td>Monthly</td><td class="gold" style="font-weight:700">₹1,000</td><td>Jun 26, 2025</td><td><span class="status-badge badge-green">Paid</span></td></tr>
+                <tr><td>Preethi R.</td><td>Quarterly</td><td class="gold" style="font-weight:700">₹2,500</td><td>Jun 25, 2025</td><td><span class="status-badge badge-orange">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Members Panel -->
+        <div id="panel-members" style="display:none">
+          <div class="admin-top">
+            <h2>👥 Member Management</h2>
+            <button class="btn btn-gold" style="font-size:.8rem;padding:9px 16px" onclick="showAdminPanel('add-member',document.querySelector('.sidebar-item:nth-child(5)'))">+ Add Member</button>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <h3>All Members (247)</h3>
+              <input class="search-box" type="text" placeholder="🔍  Search members..." oninput="filterMembers(this.value)">
+            </div>
+            <table class="admin-table" id="members-table">
+              <thead><tr><th>ID</th><th>Name</th><th>Plan</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="members-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Member Panel -->
+        <div id="panel-add-member" style="display:none">
+          <div class="admin-top"><h2>➕ Add New Member</h2></div>
+          <div class="glass-card">
+            <div class="add-member-form">
+              <div class="form-group"><label>Full Name</label><input type="text" id="am-name" placeholder="Member's full name"></div>
+              <div class="form-group"><label>Email</label><input type="email" id="am-email" placeholder="member@email.com"></div>
+              <div class="form-group"><label>Phone</label><input type="tel" id="am-phone" placeholder="+91 XXXXX XXXXX"></div>
+              <div class="form-group"><label>Age</label><input type="number" id="am-age" placeholder="25"></div>
+              <div class="form-group"><label>Gender</label><select id="am-gender"><option style="background:#121212">Male</option><option style="background:#121212">Female</option><option style="background:#121212">Other</option></select></div>
+              <div class="form-group"><label>Membership Plan</label><select id="am-plan"><option value="Monthly" style="background:#121212">Monthly — ₹1,000</option><option value="Quarterly" style="background:#121212">Quarterly — ₹2,500</option><option value="Yearly" style="background:#121212">Yearly — ₹10,000</option></select></div>
+              <div class="form-group"><label>Start Date</label><input type="date" id="am-startdate"></div>
+              <div class="form-group"><label>Assigned Trainer</label><select id="am-trainer"><option style="background:#121212">Arjun Sharma</option><option style="background:#121212">Priya Menon</option><option style="background:#121212">Vikram Nair</option><option style="background:#121212">Sneha Pillai</option></select></div>
+              <div class="form-group full"><label>Address</label><input type="text" id="am-address" placeholder="Full address"></div>
+              <div class="form-group full"><label>Emergency Contact</label><input type="tel" id="am-emergency" placeholder="Emergency phone number"></div>
+            </div>
+            <div style="display:flex;gap:1rem;margin-top:1.5rem">
+              <button class="btn btn-gold" onclick="submitAddMember()">Add Member</button>
+              <button class="btn btn-outline" onclick="showAdminPanel('members',null)">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Panel -->
+        <div id="panel-attendance" style="display:none">
+          <div class="admin-top"><h2>📋 Attendance Management</h2><button class="btn btn-gold" style="font-size:.8rem;padding:9px 16px" onclick="showToast('QR Scanner activated!')">📷 QR Scan Mode</button></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:2rem">
+            <div class="admin-stat"><div class="stat-icon">📅</div><div class="stat-num">89</div><div class="stat-label">Today's Check-ins</div></div>
+            <div class="admin-stat"><div class="stat-icon">📊</div><div class="stat-num">1,247</div><div class="stat-label">This Month</div></div>
+            <div class="admin-stat"><div class="stat-icon">🕐</div><div class="stat-num">7am</div><div class="stat-label">Peak Hour</div></div>
+            <div class="admin-stat"><div class="stat-icon">⭐</div><div class="stat-num">92%</div><div class="stat-label">Avg Attendance</div></div>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header"><h3>Today's Attendance Log</h3></div>
+            <table class="admin-table">
+              <thead><tr><th>Member</th><th>ID</th><th>Check-in</th><th>Check-out</th><th>Duration</th></tr></thead>
+              <tbody>
+                <tr><td>Rahul Kumar</td><td>FF-001</td><td>06:45 AM</td><td>08:15 AM</td><td>1h 30m</td></tr>
+                <tr><td>Ananya Singh</td><td>FF-002</td><td>07:00 AM</td><td>08:30 AM</td><td>1h 30m</td></tr>
+                <tr><td>Vikram Nair</td><td>FF-003</td><td>07:15 AM</td><td>09:00 AM</td><td>1h 45m</td></tr>
+                <tr><td>Preethi R.</td><td>FF-004</td><td>08:00 AM</td><td>09:30 AM</td><td>1h 30m</td></tr>
+                <tr><td>Suresh M.</td><td>FF-005</td><td>06:00 AM</td><td>07:30 AM</td><td>1h 30m</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Payments Panel -->
+        <div id="panel-payments" style="display:none">
+          <div class="admin-top"><h2>💳 Payment Management</h2><button class="btn btn-gold" style="font-size:.8rem;padding:9px 16px" onclick="showToast('Invoice generated!')">+ New Invoice</button></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:2rem">
+            <div class="admin-stat"><div class="stat-icon">💰</div><div class="stat-num">₹1.8L</div><div class="stat-label">This Month</div></div>
+            <div class="admin-stat"><div class="stat-icon">📈</div><div class="stat-num">₹18L</div><div class="stat-label">This Year</div></div>
+            <div class="admin-stat"><div class="stat-icon">⏳</div><div class="stat-num">₹12K</div><div class="stat-label">Pending</div></div>
+            <div class="admin-stat"><div class="stat-icon">✅</div><div class="stat-num">243</div><div class="stat-label">Paid Members</div></div>
+          </div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header"><h3>Payment History</h3><input class="search-box" type="text" placeholder="🔍  Search..."></div>
+            <table class="admin-table">
+              <thead><tr><th>Member</th><th>Plan</th><th>Amount</th><th>Date</th><th>Method</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Rahul Kumar</td><td>Quarterly</td><td class="gold" style="font-weight:700">₹2,500</td><td>Jun 28</td><td>UPI</td><td><span class="status-badge badge-green">Paid</span></td></tr>
+                <tr><td>Ananya Singh</td><td>Yearly</td><td class="gold" style="font-weight:700">₹10,000</td><td>Jun 27</td><td>Card</td><td><span class="status-badge badge-green">Paid</span></td></tr>
+                <tr><td>Vijay Mohan</td><td>Monthly</td><td class="gold" style="font-weight:700">₹1,000</td><td>Jun 26</td><td>Cash</td><td><span class="status-badge badge-green">Paid</span></td></tr>
+                <tr><td>Preethi R.</td><td>Quarterly</td><td class="gold" style="font-weight:700">₹2,500</td><td>Jun 25</td><td>UPI</td><td><span class="status-badge badge-orange">Pending</span></td></tr>
+                <tr><td>Deepak K.</td><td>Monthly</td><td class="gold" style="font-weight:700">₹1,000</td><td>Jun 20</td><td>Card</td><td><span class="status-badge badge-red">Failed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Analytics Panel -->
+        <div id="panel-analytics" style="display:none">
+          <div class="admin-top"><h2>📈 Analytics & Reports</h2></div>
+          <div class="admin-stats">
+            <div class="admin-stat"><div class="stat-icon">📈</div><div class="stat-num" style="color:var(--green)">+12%</div><div class="stat-label">Growth vs Last Month</div></div>
+            <div class="admin-stat"><div class="stat-icon">🔄</div><div class="stat-num">84%</div><div class="stat-label">Retention Rate</div></div>
+            <div class="admin-stat"><div class="stat-icon">⭐</div><div class="stat-num">4.9</div><div class="stat-label">Member Rating</div></div>
+            <div class="admin-stat"><div class="stat-icon">💪</div><div class="stat-num">1,000+</div><div class="stat-label">Transformations</div></div>
+          </div>
+          <div class="chart-container">
+            <h3>📊 Yearly Revenue Breakdown</h3>
+            <div class="bar-chart-wrap" style="margin-top:1rem">
+              <div class="bar-chart" id="analytics-chart"></div>
+              <div class="bar-labels" id="analytics-labels"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trainers Panel -->
+        <div id="panel-trainers-admin" style="display:none">
+          <div class="admin-top"><h2>💪 Trainer Management</h2><button class="btn btn-gold" style="font-size:.8rem;padding:9px 16px" onclick="showToast('Add trainer form coming!')">+ Add Trainer</button></div>
+          <div class="admin-table-wrap">
+            <div class="admin-table-header"><h3>All Trainers (4)</h3></div>
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Specialization</th><th>Exp</th><th>Members</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                <tr><td>Arjun Sharma</td><td>Bodybuilding & Strength</td><td>8 yrs</td><td>62</td><td><span class="status-badge badge-green">Active</span></td><td><div class="action-btns"><button class="action-btn" onclick="showToast('Edit trainer')">✏️</button><button class="action-btn del" onclick="showToast('Trainer removed')">🗑️</button></div></td></tr>
+                <tr><td>Priya Menon</td><td>Cardio & Weight Loss</td><td>6 yrs</td><td>48</td><td><span class="status-badge badge-green">Active</span></td><td><div class="action-btns"><button class="action-btn" onclick="showToast('Edit trainer')">✏️</button><button class="action-btn del" onclick="showToast('Trainer removed')">🗑️</button></div></td></tr>
+                <tr><td>Vikram Nair</td><td>CrossFit & HIIT</td><td>5 yrs</td><td>41</td><td><span class="status-badge badge-green">Active</span></td><td><div class="action-btns"><button class="action-btn" onclick="showToast('Edit trainer')">✏️</button><button class="action-btn del" onclick="showToast('Trainer removed')">🗑️</button></div></td></tr>
+                <tr><td>Sneha Pillai</td><td>Nutrition & Diet</td><td>7 yrs</td><td>56</td><td><span class="status-badge badge-green">Active</span></td><td><div class="action-btns"><button class="action-btn" onclick="showToast('Edit trainer')">✏️</button><button class="action-btn del" onclick="showToast('Trainer removed')">🗑️</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div id="panel-settings" style="display:none">
+          <div class="admin-top"><h2>⚙️ Settings</h2></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+            <div class="glass-card">
+              <h3 style="margin-bottom:1.2rem;font-size:1rem">🏋️ Gym Information</h3>
+              <div class="add-member-form" style="grid-template-columns:1fr">
+                <div class="form-group"><label>Gym Name</label><input type="text" value="Forge Fitness"></div>
+                <div class="form-group"><label>Phone</label><input type="tel" value="+91 99999 00000"></div>
+                <div class="form-group"><label>Email</label><input type="email" value="hello@forgefitness.in"></div>
+              </div>
+              <button class="btn btn-gold" style="margin-top:1rem" onclick="showToast('Settings saved!')">Save Changes</button>
+            </div>
+            <div class="glass-card">
+              <h3 style="margin-bottom:1.2rem;font-size:1rem">🔔 Notification Settings</h3>
+              <div style="display:flex;flex-direction:column;gap:1rem">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.05)"><span style="font-size:.88rem">Email Reminders</span><div style="width:44px;height:24px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50px;cursor:pointer;position:relative"><div style="position:absolute;right:2px;top:2px;width:20px;height:20px;background:white;border-radius:50%"></div></div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.05)"><span style="font-size:.88rem">SMS Reminders</span><div style="width:44px;height:24px;background:rgba(255,255,255,.1);border-radius:50px;cursor:pointer;position:relative" onclick="showToast('SMS enabled!')"><div style="position:absolute;left:2px;top:2px;width:20px;height:20px;background:var(--gray);border-radius:50%"></div></div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:.8rem 0"><span style="font-size:.88rem">WhatsApp Alerts</span><div style="width:44px;height:24px;background:linear-gradient(135deg,var(--green),#00AA55);border-radius:50px;cursor:pointer;position:relative"><div style="position:absolute;right:2px;top:2px;width:20px;height:20px;background:white;border-radius:50%"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RENEW MODAL ===== -->
+<div class="modal" id="renew-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('renew-modal')">✕</button>
+    <div class="modal-title">Renew <span class="gold">Membership</span></div>
+    <div class="modal-sub">Choose your new plan and payment method</div>
+    <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:1.5rem">
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.2rem;cursor:pointer;transition:.3s" onclick="selectRenewPlan(this,'Monthly')" class="renew-plan-card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700">Monthly Plan</span><span style="color:var(--gold);font-weight:700;font-size:1.2rem">₹1,000</span></div>
+        <div style="font-size:.78rem;color:var(--gray);margin-top:.3rem">1 Month Access</div>
+      </div>
+      <div style="background:rgba(255,215,0,.08);border:1px solid var(--gold);border-radius:16px;padding:1.2rem;cursor:pointer;transition:.3s" onclick="selectRenewPlan(this,'Quarterly')" class="renew-plan-card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700">Quarterly Plan ⭐</span><span style="color:var(--gold);font-weight:700;font-size:1.2rem">₹2,500</span></div>
+        <div style="font-size:.78rem;color:var(--gray);margin-top:.3rem">3 Months Access • Most Popular</div>
+      </div>
+      <div style="background:rgba(0,207,255,.06);border:1px solid rgba(0,207,255,.3);border-radius:16px;padding:1.2rem;cursor:pointer;transition:.3s" onclick="selectRenewPlan(this,'Yearly')" class="renew-plan-card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700">Yearly Plan 🏆</span><span style="color:var(--blue);font-weight:700;font-size:1.2rem">₹10,000</span></div>
+        <div style="font-size:.78rem;color:var(--gray);margin-top:.3rem">12 Months Access • Best Value</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1.2rem">
+      <div style="font-size:.83rem;color:var(--gray);margin-bottom:.7rem;font-weight:500">Payment Method</div>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+        <button class="btn btn-outline" style="padding:9px 16px;font-size:.8rem" onclick="showToast('Redirecting to UPI...')">📱 UPI</button>
+        <button class="btn btn-outline" style="padding:9px 16px;font-size:.8rem" onclick="showToast('Opening card payment...')">💳 Card</button>
+        <button class="btn btn-outline" style="padding:9px 16px;font-size:.8rem" onclick="showToast('Net banking portal...')">🏦 Net Banking</button>
+        <button class="btn btn-outline" style="padding:9px 16px;font-size:.8rem" onclick="showToast('QR generated!')">📷 QR Pay</button>
+      </div>
+    </div>
+    <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="processRenewal()">🔥 Confirm Renewal</button>
+  </div>
+</div>
+
+<script>
+// ===== API CONFIG =====
+// IMPORTANT: After you deploy your backend (Render/Railway), replace this URL
+// with your real backend URL, e.g. "https://forge-fitness-api.onrender.com/api"
+const API_BASE = "https://YOUR-BACKEND-URL.onrender.com/api";
+
+let currentUser = null;
+let authToken = localStorage.getItem('forge_token') || null;
+let selectedRenewPlan = 'Quarterly';
+
+// ===== API HELPER =====
+async function apiCall(endpoint, method = 'GET', body = null, useAuth = true) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (useAuth && authToken) headers['Authorization'] = 'Bearer ' + authToken;
+
+  try {
+    const res = await fetch(API_BASE + endpoint, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : null
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || 'Request failed');
+    return data;
+  } catch (err) {
+    showToast(err.message || 'Network error. Please check your connection.');
+    throw err;
+  }
+}
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== MOBILE MENU =====
+function toggleMobile(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ===== MODALS =====
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m){closeModal(m.id)}});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') document.querySelectorAll('.modal.open').forEach(m=>closeModal(m.id));
+});
+
+// ===== TOAST =====
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ===== HERO CANVAS PARTICLES =====
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], animId;
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=canvas.parentElement.offsetHeight||window.innerHeight}
+  resize();
+  window.addEventListener('resize', resize);
+  class Particle{
+    constructor(){this.reset()}
+    reset(){
+      this.x=Math.random()*W; this.y=Math.random()*H;
+      this.size=Math.random()*2+0.5;
+      this.speedX=(Math.random()-.5)*.4;
+      this.speedY=(Math.random()-.5)*.4-0.3;
+      this.opacity=Math.random()*.7+.1;
+      this.color=Math.random()>.5?`rgba(255,215,0,${this.opacity})`:`rgba(0,207,255,${this.opacity*.5})`;
+    }
+    update(){
+      this.x+=this.speedX; this.y+=this.speedY;
+      if(this.y<-5||this.x<-5||this.x>W+5) this.reset();
+    }
+    draw(){
+      ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+      ctx.fillStyle=this.color;ctx.fill();
+    }
+  }
+  for(let i=0;i<120;i++) particles.push(new Particle());
+  function animate(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{p.update();p.draw()});
+    animId=requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// ===== COUNTER ANIMATION =====
+function animateCounter(el){
+  const target = parseInt(el.dataset.target);
+  const duration = 2000;
+  const step = target/duration*16;
+  let current = 0;
+  const timer = setInterval(()=>{
+    current += step;
+    if(current >= target){ el.textContent=target; clearInterval(timer); return; }
+    el.textContent = Math.floor(current);
+  }, 16);
+}
+const counterObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ animateCounter(e.target); counterObserver.unobserve(e.target); }});
+},{threshold:.5});
+document.querySelectorAll('.counter').forEach(el=>counterObserver.observe(el));
+
+// ===== SCROLL REVEAL =====
+const revealObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); }});
+},{threshold:.1, rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-in,.slide-left,.slide-right,.scale-in').forEach(el=>revealObserver.observe(el));
+
+// ===== BMI CALCULATOR =====
+function calcBMI(){
+  const age=parseInt(document.getElementById('bmi-age').value);
+  const gender=document.getElementById('bmi-gender').value;
+  const h=parseFloat(document.getElementById('bmi-height').value)/100;
+  const w=parseFloat(document.getElementById('bmi-weight').value);
+  if(!age||!h||!w||h<.5||w<10){showToast('Please fill all fields correctly!');return;}
+  const bmi=(w/(h*h)).toFixed(1);
+  let cat='',catColor='',workout='',diet='';
+  if(bmi<18.5){cat='Underweight 🍃';catColor='var(--blue)';workout='Light Strength Training';diet='High Calorie + Protein';}
+  else if(bmi<25){cat='Normal Weight ✅';catColor='var(--green)';workout='Balanced Training';diet='Balanced Diet';}
+  else if(bmi<30){cat='Overweight ⚠️';catColor='var(--orange)';workout='Cardio + Strength';diet='Calorie Deficit';}
+  else{cat='Obese 🔴';catColor='var(--red)';workout='Low Impact Cardio';diet='Strict Calorie Deficit';}
+  let bmr;
+  if(gender==='male') bmr=88.36+(13.4*w)+(4.8*h*100)-(5.7*age);
+  else bmr=447.6+(9.2*w)+(3.1*h*100)-(4.3*age);
+  const calories=Math.round(bmr*1.55);
+  const protein=Math.round(w*2);
+  document.getElementById('bmi-num').textContent=bmi;
+  document.getElementById('bmi-num').style.color=catColor;
+  document.getElementById('bmi-cat').textContent=cat;
+  document.getElementById('bmi-cat').style.color=catColor;
+  document.getElementById('bmi-cal').textContent=calories+' kcal';
+  document.getElementById('bmi-protein').textContent=protein+'g';
+  document.getElementById('bmi-workout').textContent=workout;
+  document.getElementById('bmi-diet').textContent=diet;
+  document.getElementById('bmi-result').classList.remove('hidden');
+}
+
+// ===== WORKOUT FILTER =====
+function filterWorkout(level, btn){
+  document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('#workout-grid .workout-card').forEach(c=>{
+    if(level==='all'||c.dataset.level===level) c.style.display='';
+    else c.style.display='none';
+  });
+}
+
+// ===== MEMBER LOGIN =====
+async function memberLogin(){
+  const email=document.getElementById('member-email').value;
+  const pass=document.getElementById('member-pass').value;
+  if(!email||!pass){showToast('Please enter email and password.');return;}
+  try{
+    const data = await apiCall('/auth/login','POST',{email,password:pass}, false);
+    authToken = data.token;
+    localStorage.setItem('forge_token', authToken);
+    currentUser = data.user;
+    closeModal('member-login-modal');
+    if(currentUser.role === 'admin'){
+      buildAdminData();
+      openModal('admin-dashboard-modal');
+    } else {
+      await openMemberDashboard();
+    }
+  }catch(err){ /* error toast already shown by apiCall */ }
+}
+async function registerMember(){
+  const name=document.getElementById('reg-name').value;
+  const email=document.getElementById('reg-email').value;
+  const phone=document.getElementById('reg-phone').value;
+  const password=document.getElementById('reg-pass').value;
+  if(!name||!email||!phone||!password){showToast('Please fill all required fields!');return;}
+  const plan=document.getElementById('reg-plan').value;
+  const planMap={monthly:'Monthly',quarterly:'Quarterly',yearly:'Yearly'};
+  try{
+    const data = await apiCall('/auth/register','POST',{name,email,phone,password,plan:planMap[plan]||'Monthly'}, false);
+    authToken = data.token;
+    localStorage.setItem('forge_token', authToken);
+    currentUser = data.user;
+    closeModal('register-modal');
+    showToast('Welcome to Forge Fitness, '+name+'! 🔥');
+    setTimeout(()=>openMemberDashboard(),800);
+  }catch(err){ /* error toast already shown by apiCall */ }
+}
+async function openMemberDashboard(){
+  try{
+    const data = await apiCall('/members/dashboard');
+    const m = data.member;
+    document.getElementById('dash-name').textContent=m.name;
+    document.getElementById('dash-id').textContent=m.memberId;
+    document.getElementById('qr-id-text').textContent=m.memberId;
+    document.getElementById('dash-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+    const expiry = m.membershipExpiryDate ? new Date(m.membershipExpiryDate) : null;
+    document.getElementById('dash-expiry').textContent = expiry ? expiry.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '--';
+
+    // Expiry alert banner
+    const alertBox=document.getElementById('expiry-alert');
+    const alertMsg=document.getElementById('expiry-msg');
+    if(m.membershipStatus==='expired'){
+      alertBox.style.background='rgba(255,68,68,.1)';alertBox.style.borderColor='rgba(255,68,68,.4)';
+      alertMsg.innerHTML=`❌ Your membership has <strong>expired</strong>. <a href="#" style="color:var(--gold);font-weight:700" onclick="openModal('renew-modal')">Renew Now →</a>`;
+      alertBox.style.display='flex';
+    } else if(m.membershipStatus==='expiring'){
+      alertBox.style.background='rgba(255,140,0,.1)';alertBox.style.borderColor='rgba(255,140,0,.4)';
+      alertMsg.innerHTML=`⚠️ Your membership expires in <strong>${data.daysRemaining} days</strong>. <a href="#" style="color:var(--gold);font-weight:700" onclick="openModal('renew-modal')">Renew Now →</a>`;
+      alertBox.style.display='flex';
+    } else {
+      alertBox.style.display='none';
+    }
+
+    // QR Code
+    const qrCanvas=document.getElementById('member-qr');
+    const qctx=qrCanvas.getContext('2d');
+    qctx.fillStyle='white'; qctx.fillRect(0,0,140,140);
+    qctx.fillStyle='black';
+    const qrData=generateSimpleQR(m.memberId);
+    const cellSize=5;
+    qrData.forEach((row,i)=>row.forEach((cell,j)=>{if(cell){qctx.fillRect(5+j*cellSize,5+i*cellSize,cellSize-1,cellSize-1)}}));
+
+    // Attendance calendar
+    const grid=document.getElementById('att-grid');
+    grid.innerHTML='';
+    const today=new Date().getDate();
+    const daysInMonth=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate();
+    const presentDays = new Set((data.attendance||[]).map(a=>new Date(a.date).getDate()));
+    for(let d=1;d<=daysInMonth;d++){
+      const div=document.createElement('div');
+      div.className='att-day '+(presentDays.has(d)?'att-present':'att-absent');
+      div.textContent=d;
+      grid.appendChild(div);
+    }
+
+    // Notifications
+    const notifList=document.getElementById('notif-list');
+    notifList.innerHTML='';
+    (data.notifications||[]).forEach(n=>{
+      const div=document.createElement('div');
+      div.className='notif-item';
+      const dotColor = n.type==='expiry'?'var(--orange)':n.type==='payment'?'var(--green)':'var(--gold)';
+      div.innerHTML=`<div class="notif-dot" style="background:${dotColor}"></div><div><div class="notif-text">${n.message}</div><div class="notif-time">${new Date(n.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</div></div>`;
+      notifList.appendChild(div);
+    });
+    if(!data.notifications || data.notifications.length===0){
+      notifList.innerHTML='<div class="notif-text" style="padding:1rem 0">No notifications yet.</div>';
+    }
+
+    // Payment history - find the container after the dash-sections grid
+    const paySection = document.querySelectorAll('.dash-section')[2] || document.querySelectorAll('#member-dashboard-modal .dash-section')[2];
+    if(paySection){
+      const payHtml = (data.payments||[]).map(p=>`<div class="payment-item"><div><div class="pay-plan">${p.plan} Plan</div><div class="pay-date">${new Date(p.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div></div><div class="pay-amount">₹${p.amount.toLocaleString('en-IN')}</div></div>`).join('');
+      const heading = paySection.querySelector('h4');
+      paySection.innerHTML = (heading ? heading.outerHTML : '<h4>💳 Payment History</h4>') + (payHtml || '<div class="payment-item"><div class="pay-plan" style="color:var(--gray)">No payments yet</div></div>');
+    }
+
+    openModal('member-dashboard-modal');
+  }catch(err){
+    showToast('Could not load dashboard. Please login again.');
+  }
+}
+function generateSimpleQR(text){
+  const size=25; const grid=[];
+  const hash=text.split('').reduce((acc,c)=>acc+c.charCodeAt(0),0);
+  for(let i=0;i<size;i++){
+    grid[i]=[];
+    for(let j=0;j<size;j++){
+      const isFinder=(i<7&&j<7)||(i<7&&j>=size-7)||(i>=size-7&&j<7);
+      const isFinderInner=(i>=1&&i<=5&&j>=1&&j<=5&&i<7&&j<7)||(i>=1&&i<=5&&j>=size-6&&j<=size-2&&i<7)||(i>=size-6&&i<=size-2&&j>=1&&j<=5);
+      if(isFinder) grid[i][j]=(i===0||i===6||j===0||j===6)?1:isFinderInner?1:0;
+      else grid[i][j]=((i+j+hash)%3===0||(i*j+hash)%5===0)?1:0;
+    }
+  }
+  return grid;
+}
+function memberLogout(){
+  closeModal('member-dashboard-modal');
+  currentUser=null;
+  authToken=null;
+  localStorage.removeItem('forge_token');
+  showToast('Logged out successfully');
+}
+
+// ===== ADMIN LOGIN =====
+async function adminLogin(){
+  const user=document.getElementById('admin-user').value;
+  const pass=document.getElementById('admin-pass').value;
+  // The seeded admin logs in with an EMAIL (see ADMIN_EMAIL in backend .env), not a plain username.
+  // We accept either the email or "admin" shorthand mapped to the default seeded email for convenience.
+  const email = user.includes('@') ? user : (user.trim()+'@forgefitness.in');
+  try{
+    const data = await apiCall('/auth/login','POST',{email,password:pass}, false);
+    if(data.user.role !== 'admin'){
+      showToast('This account is not an admin account.');
+      return;
+    }
+    authToken = data.token;
+    localStorage.setItem('forge_token', authToken);
+    currentUser = data.user;
+    closeModal('admin-login-modal');
+    await buildAdminData();
+    openModal('admin-dashboard-modal');
+  }catch(err){ /* error toast already shown by apiCall */ }
+}
+function adminLogout(){
+  authToken=null; currentUser=null;
+  localStorage.removeItem('forge_token');
+  showToast('Admin logged out');
+}
+async function buildAdminData(){
+  try{
+    // Dashboard stats
+    const dashData = await apiCall('/dashboard/stats');
+    const s = dashData.stats;
+    const statEls = document.querySelectorAll('#panel-dashboard .admin-stats .admin-stat .stat-num');
+    if(statEls[0]) statEls[0].textContent = s.totalMembers;
+    if(statEls[1]) statEls[1].textContent = s.activeMembers;
+    if(statEls[2]) statEls[2].textContent = s.expiringMembers;
+    if(statEls[3]) statEls[3].textContent = s.expiredMembers;
+    if(statEls[4]) statEls[4].textContent = s.todayAttendance;
+    if(statEls[5]) statEls[5].textContent = '₹'+formatCompactINR(s.monthlyRevenue);
+
+    // Gender ratio
+    const totalGender = s.genderCounts.Male + s.genderCounts.Female + s.genderCounts.Other;
+    const malePct = totalGender ? Math.round((s.genderCounts.Male/totalGender)*100) : 0;
+    const femalePct = totalGender ? 100 - malePct : 0;
+    const genderBoxes = document.querySelectorAll('#panel-dashboard [style*="68%"], #panel-dashboard [style*="32%"]');
+    const genderNums = document.querySelectorAll('#panel-dashboard h3 + div div[style*="font-size:1.5rem"]');
+    if(genderNums[0]) genderNums[0].textContent = malePct+'%';
+    if(genderNums[1]) genderNums[1].textContent = femalePct+'%';
+
+    // Plan distribution bars
+    const totalPlans = s.planCounts.Monthly + s.planCounts.Quarterly + s.planCounts.Yearly;
+    updatePlanBar('Monthly', s.planCounts.Monthly, totalPlans);
+    updatePlanBar('Quarterly', s.planCounts.Quarterly, totalPlans);
+    updatePlanBar('Yearly', s.planCounts.Yearly, totalPlans);
+
+    // Recent payments table
+    const recentTbody = document.querySelector('#panel-dashboard .admin-table-wrap:last-of-type tbody');
+    if(recentTbody && dashData.recentPayments){
+      recentTbody.innerHTML = dashData.recentPayments.map(p=>{
+        const badge = p.status==='Paid'?'badge-green':p.status==='Pending'?'badge-orange':'badge-red';
+        return `<tr><td>${p.member?p.member.name:'—'}</td><td>${p.plan}</td><td class="gold" style="font-weight:700">₹${p.amount.toLocaleString('en-IN')}</td><td>${new Date(p.createdAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</td><td><span class="status-badge ${badge}">${p.status}</span></td></tr>`;
+      }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--gray)">No payments yet</td></tr>';
+    }
+
+    // Revenue chart
+    const revenueData = await apiCall('/payments/revenue');
+    buildBarChart('revenue-chart','revenue-labels', revenueData.monthlyBreakdown,
+      ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], false,
+      Math.max(...revenueData.monthlyBreakdown, 1000));
+    buildBarChart('analytics-chart','analytics-labels', revenueData.monthlyBreakdown,
+      ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], true,
+      Math.max(...revenueData.monthlyBreakdown, 1000));
+
+    // Members table
+    const membersData = await apiCall('/members');
+    window._allMembers = membersData.members;
+    renderMembersTable(membersData.members);
+
+  }catch(err){
+    showToast('Could not load admin data. Check backend connection.');
+  }
+}
+function formatCompactINR(num){
+  if(num >= 100000) return (num/100000).toFixed(1)+'L';
+  if(num >= 1000) return (num/1000).toFixed(1)+'K';
+  return num;
+}
+function updatePlanBar(planName, count, total){
+  const pct = total ? Math.round((count/total)*100) : 0;
+  const rows = document.querySelectorAll('#panel-dashboard .chart-container div[style*="flex-direction:column"] > div');
+  rows.forEach(row=>{
+    if(row.textContent.includes(planName)){
+      const numSpan = row.querySelector('span.gold');
+      if(numSpan) numSpan.textContent = count+' members';
+      const bar = row.querySelector('.progress-bar');
+      if(bar) bar.style.width = pct+'%';
+    }
+  });
+}
+function renderMembersTable(members){
+  const tbody=document.getElementById('members-tbody');
+  if(!tbody) return;
+  tbody.innerHTML='';
+  members.forEach(m=>{
+    const row=document.createElement('tr');
+    row.dataset.name=m.name.toLowerCase();
+    const statusBadge=m.membershipStatus==='active'?'badge-green':m.membershipStatus==='expiring'?'badge-orange':'badge-red';
+    const statusText=m.membershipStatus==='active'?'Active':m.membershipStatus==='expiring'?'Expiring':'Expired';
+    const expiry = m.membershipExpiryDate ? new Date(m.membershipExpiryDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '--';
+    row.innerHTML=`<td style="font-weight:600;color:var(--gold)">${m.memberId}</td><td>${m.name}</td><td>${m.plan}</td><td>${expiry}</td><td><span class="status-badge ${statusBadge}">${statusText}</span></td><td><div class="action-btns"><button class="action-btn" onclick="showToast('Edit form coming soon')">✏️</button><button class="action-btn del" onclick="deleteMemberById('${m._id}','${m.name}')">🗑️</button></div></td>`;
+    tbody.appendChild(row);
+  });
+}
+async function deleteMemberById(id, name){
+  if(!confirm('Remove '+name+' from the system? This cannot be undone.')) return;
+  try{
+    await apiCall('/members/'+id, 'DELETE');
+    showToast(name+' removed successfully.');
+    buildAdminData();
+  }catch(err){ /* toast already shown */ }
+}
+async function submitAddMember(){
+  const name=document.getElementById('am-name').value;
+  const email=document.getElementById('am-email').value;
+  const phone=document.getElementById('am-phone').value;
+  const age=document.getElementById('am-age').value;
+  const gender=document.getElementById('am-gender').value;
+  const plan=document.getElementById('am-plan').value;
+  const address=document.getElementById('am-address').value;
+  const emergencyContact=document.getElementById('am-emergency').value;
+  if(!name||!email||!phone){showToast('Name, email and phone are required.');return;}
+  try{
+    await apiCall('/members','POST',{name,email,phone,age,gender,plan,address,emergencyContact});
+    showToast('Member added successfully! 🎉');
+    document.getElementById('am-name').value='';
+    document.getElementById('am-email').value='';
+    document.getElementById('am-phone').value='';
+    document.getElementById('am-age').value='';
+    document.getElementById('am-address').value='';
+    document.getElementById('am-emergency').value='';
+    showAdminPanel('members', document.querySelectorAll('.sidebar-item')[1]);
+    buildAdminData();
+  }catch(err){ /* toast already shown */ }
+}
+function buildBarChart(chartId, labelsId, data, labels, altColor, max){
+  const chart=document.getElementById(chartId);
+  const labelsEl=document.getElementById(labelsId);
+  if(!chart) return;
+  chart.innerHTML=''; labelsEl.innerHTML='';
+  data.forEach((val,i)=>{
+    const bar=document.createElement('div');
+    bar.className='bar';
+    const pct=((val/max)*130);
+    bar.style.height='0px';
+    bar.title='₹'+(val/1000).toFixed(0)+'K';
+    if(altColor&&i%2===0) bar.style.background='linear-gradient(to top,var(--blue),#0080FF)';
+    chart.appendChild(bar);
+    const lb=document.createElement('div');
+    lb.className='bar-label'; lb.textContent=labels[i];
+    labelsEl.appendChild(lb);
+    setTimeout(()=>bar.style.height=pct+'px',300+i*80);
+  });
+}
+function showAdminPanel(panelName, el){
+  document.querySelectorAll('[id^="panel-"]').forEach(p=>p.style.display='none');
+  document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
+  const panel=document.getElementById('panel-'+panelName);
+  if(panel) panel.style.display='block';
+  if(el) el.classList.add('active');
+}
+function filterMembers(val){
+  if(!window._allMembers) return;
+  const filtered = val ? window._allMembers.filter(m=>m.name.toLowerCase().includes(val.toLowerCase())) : window._allMembers;
+  renderMembersTable(filtered);
+}
+
+// ===== RENEW =====
+function selectRenewPlan(el,plan){
+  selectedRenewPlan=plan;
+  document.querySelectorAll('.renew-plan-card').forEach(c=>{
+    c.style.borderColor='var(--glass-border)';c.style.background='var(--glass)';
+  });
+  el.style.borderColor='var(--gold)';el.style.background='rgba(255,215,0,.08)';
+}
+async function processRenewal(){
+  if(!currentUser){showToast('Please login first.');return;}
+  try{
+    await apiCall('/members/'+currentUser._id+'/renew','POST',{plan:selectedRenewPlan, method:'Cash'});
+    closeModal('renew-modal');
+    showToast('Membership renewed successfully! 🏆');
+    if(currentUser.role === 'admin'){ buildAdminData(); }
+    else { openMemberDashboard(); }
+  }catch(err){ /* toast already shown */ }
+}
+
+async function submitContactForm(){
+  const name=document.getElementById('contact-name').value;
+  const email=document.getElementById('contact-email').value;
+  const phone=document.getElementById('contact-phone').value;
+  const message=document.getElementById('contact-message').value;
+  if(!name||!email||!message){showToast('Please fill in your name, email and message.');return;}
+  try{
+    const data = await apiCall('/contact','POST',{name,email,phone,message}, false);
+    showToast(data.message || "Message sent! We'll contact you within 24 hours.");
+    document.getElementById('contact-name').value='';
+    document.getElementById('contact-email').value='';
+    document.getElementById('contact-phone').value='';
+    document.getElementById('contact-message').value='';
+  }catch(err){ /* toast already shown */ }
+}
+
+// ===== AUTO LOGIN ON PAGE LOAD =====
+async function checkExistingSession(){
+  if(!authToken) return;
+  try{
+    const data = await apiCall('/auth/me');
+    currentUser = data.user;
+  }catch(err){
+    authToken = null;
+    localStorage.removeItem('forge_token');
+  }
+}
+function toggleAI(){
+  document.getElementById('ai-chat').classList.toggle('open');
+}
+const aiResponses = {
+  'workout':'For best results, train 4-5 days a week with a Push/Pull/Legs split. Focus on progressive overload — increase weight or reps every session. 💪',
+  'diet':'Aim for 1g of protein per pound of body weight. Prioritize whole foods: chicken, fish, eggs, rice, oats, and veggies. Stay in a slight caloric surplus for muscle gain or deficit for fat loss. 🥗',
+  'protein':'Calculate your protein needs: multiply your body weight in kg by 2.2g. So 70kg = 154g protein/day. Best sources: chicken, eggs, fish, whey, paneer. 🥩',
+  'bmi':'Use our BMI calculator above! Scroll up, enter your height, weight, age and gender. Ideally aim for a BMI between 18.5–24.9. ✅',
+  'membership':'We have 3 plans: Monthly ₹1,000, Quarterly ₹2,500, Yearly ₹10,000. Yearly gives you maximum value — save ₹2,000 vs paying monthly! 🏆',
+  'sleep':'Sleep 7-9 hours per night. Growth hormone peaks during deep sleep — this is when your muscles actually grow! 😴',
+  'supplement':'Start with the basics: Whey Protein, Creatine (3-5g/day), and a Multivitamin. Creatine is the most research-backed supplement for strength gains.',
+  'cardio':'For fat loss, do 30-45 minutes of moderate cardio 3-4 times per week. HIIT twice a week is more efficient than steady-state cardio for most goals.',
+  'water':'Drink 35ml per kg of body weight daily. For a 70kg person, that\'s about 2.5 liters. Increase by 500ml on workout days. 💧',
+  'default':'Great question! As your AI trainer, I recommend focusing on consistency, progressive overload, and proper nutrition. Visit Forge Fitness to get a personalized plan from our certified trainers! 🔥'
+};
+function sendAI(){
+  const input=document.getElementById('ai-input');
+  const msg=input.value.trim(); if(!msg) return;
+  const container=document.getElementById('ai-messages');
+  const userDiv=document.createElement('div');
+  userDiv.className='ai-msg user'; userDiv.innerHTML=`<p>${msg}</p>`;
+  container.appendChild(userDiv);
+  input.value='';
+  const lower=msg.toLowerCase();
+  let response=aiResponses.default;
+  Object.keys(aiResponses).forEach(key=>{if(lower.includes(key)) response=aiResponses[key];});
+  setTimeout(()=>{
+    const botDiv=document.createElement('div');
+    botDiv.className='ai-msg bot'; botDiv.innerHTML=`<p>${response}</p>`;
+    container.appendChild(botDiv);
+    container.scrollTop=container.scrollHeight;
+  },600);
+  container.scrollTop=container.scrollHeight;
+}
+
+// ===== INIT =====
+window.addEventListener('load',()=>{
+  // Stagger service cards
+  const cards=document.querySelectorAll('.service-card');
+  cards.forEach((c,i)=>c.style.transitionDelay=(i*.05)+'s');
+  // Check if user has a saved session token
+  checkExistingSession();
+});
+</script>
+</body>
+</html>

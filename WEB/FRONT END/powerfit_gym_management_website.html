@@ -1,0 +1,1092 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--gold:#C9A84C;--gold-light:#E8C96B;--gold-dark:#9A7A2E;
+--black:#0A0A0A;--surface:#111111;--surface2:#1A1A1A;--surface3:#222222;
+--text:#F5F0E8;--text2:#B8A98A;--text3:#7A6F5E;
+--red:#E24B4A;--green:#2ECC71;--orange:#F39C12;
+--border:rgba(201,168,76,0.2);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--black);color:var(--text);min-height:100vh}
+.gold{color:var(--gold)}
+.gold-bg{background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light))}
+.btn-gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#000;border:none;padding:10px 22px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;transition:opacity .2s}
+.btn-gold:hover{opacity:.85}
+.btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:8px 18px;border-radius:8px;font-size:13px;cursor:pointer;transition:all .2s}
+.btn-outline:hover{background:var(--gold);color:#000}
+.card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:20px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-green{background:rgba(46,204,113,.15);color:#2ECC71}
+.badge-red{background:rgba(226,75,74,.15);color:#E24B4A}
+.badge-orange{background:rgba(243,156,18,.15);color:#F39C12}
+.badge-gold{background:rgba(201,168,76,.15);color:var(--gold)}
+nav{background:rgba(10,10,10,.95);border-bottom:1px solid var(--border);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.nav-logo{font-size:20px;font-weight:700;letter-spacing:1px}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.page{display:none}
+.page.active{display:block}
+.divider{height:1px;background:var(--border);margin:24px 0}
+input,select{background:var(--surface3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:13px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+label{font-size:12px;color:var(--text2);display:block;margin-bottom:6px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;right:0;width:60px;height:60px;background:radial-gradient(circle at top right,rgba(201,168,76,.08),transparent 70%)}
+.stat-val{font-size:28px;font-weight:700;color:var(--text)}
+.stat-lbl{font-size:12px;color:var(--text3);margin-top:4px}
+.stat-delta{font-size:12px;margin-top:8px}
+.member-row{display:grid;grid-template-columns:40px 1fr 90px 100px 90px 80px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px}
+.member-row:hover{background:var(--surface3)}
+.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#000;background:linear-gradient(135deg,var(--gold-dark),var(--gold))}
+.progress-bar{height:4px;background:var(--surface3);border-radius:2px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light))}
+.tab-nav{display:flex;gap:4px;background:var(--surface2);padding:4px;border-radius:10px;margin-bottom:24px;border:1px solid var(--border)}
+.tab-btn{padding:8px 16px;border-radius:8px;border:none;background:transparent;color:var(--text2);font-size:13px;cursor:pointer;transition:all .2s}
+.tab-btn.active{background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#000;font-weight:600}
+.plan-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center;transition:transform .2s,border-color .2s;cursor:pointer}
+.plan-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.plan-card.featured{border-color:var(--gold);position:relative}
+.plan-card.featured::before{content:'POPULAR';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#000;font-size:10px;font-weight:700;padding:3px 14px;border-radius:0 0 8px 8px;letter-spacing:1px}
+.plan-price{font-size:38px;font-weight:700;color:var(--gold);line-height:1}
+.plan-period{font-size:13px;color:var(--text3)}
+.plan-name{font-size:18px;font-weight:600;margin-bottom:16px;margin-top:8px}
+.plan-feature{font-size:13px;color:var(--text2);padding:6px 0;border-bottom:1px solid var(--border);text-align:left}
+.plan-feature i{color:var(--gold);margin-right:8px}
+.notification-item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);align-items:flex-start}
+.notif-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.notif-warn{background:rgba(243,156,18,.15);color:#F39C12}
+.notif-success{background:rgba(46,204,113,.15);color:#2ECC71}
+.notif-danger{background:rgba(226,75,74,.15);color:#E24B4A}
+.trainer-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .2s}
+.trainer-card:hover{transform:translateY(-3px)}
+.trainer-avatar{width:100%;height:140px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;color:#000;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light))}
+.sidebar{width:220px;background:var(--surface);border-right:1px solid var(--border);min-height:calc(100vh - 64px);padding:24px 0;flex-shrink:0}
+.sidebar-item{display:flex;align-items:center;gap:12px;padding:11px 24px;color:var(--text2);font-size:13px;cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.sidebar-item:hover{color:var(--text);background:rgba(201,168,76,.05)}
+.sidebar-item.active{color:var(--gold);background:rgba(201,168,76,.08);border-left-color:var(--gold)}
+.sidebar-item i{font-size:18px;width:20px}
+.main-content{flex:1;padding:32px;overflow-y:auto;min-height:calc(100vh - 64px)}
+.dashboard-layout{display:flex}
+.section-title{font-size:20px;font-weight:600;margin-bottom:4px}
+.section-sub{font-size:13px;color:var(--text3);margin-bottom:24px}
+.table-head{display:grid;grid-template-columns:40px 1fr 90px 100px 90px 80px;gap:12px;padding:10px 16px;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;font-weight:600;border-bottom:1px solid var(--border)}
+.countdown{font-size:11px;font-weight:600}
+.countdown.green{color:var(--green)}
+.countdown.orange{color:var(--orange)}
+.countdown.red{color:var(--red)}
+.search-bar{position:relative;margin-bottom:20px}
+.search-bar i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px}
+.search-bar input{padding-left:40px}
+.action-btn{background:var(--surface3);border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .2s}
+.action-btn:hover{border-color:var(--gold);color:var(--gold)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:200;display:none}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:32px;width:480px;max-width:95vw;max-height:85vh;overflow-y:auto}
+.modal h3{font-size:18px;font-weight:600;margin-bottom:20px}
+.form-row{margin-bottom:16px}
+.chart-bar-wrap{display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px}
+.chart-bar{flex:1;background:linear-gradient(0deg,var(--gold-dark),var(--gold));border-radius:4px 4px 0 0;transition:opacity .2s;min-width:0}
+.chart-bar:hover{opacity:.8}
+.chart-labels{display:flex;gap:8px;margin-top:6px}
+.chart-labels span{flex:1;text-align:center;font-size:10px;color:var(--text3)}
+.hero-section{background:linear-gradient(135deg,#0A0A0A 0%,#1A1200 50%,#0A0A0A 100%);padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(201,168,76,.12),transparent 60%)}
+.hero-title{font-size:52px;font-weight:800;line-height:1.1;margin-bottom:16px;position:relative}
+.hero-sub{font-size:18px;color:var(--text2);margin-bottom:32px;max-width:540px;margin-left:auto;margin-right:auto;position:relative}
+.hero-btns{display:flex;gap:12px;justify-content:center;position:relative}
+.login-page{min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;padding:40px}
+.login-card{width:420px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:40px}
+.login-logo{text-align:center;margin-bottom:32px}
+.login-logo .icon{width:64px;height:64px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px}
+.payment-row{display:grid;grid-template-columns:1fr 80px 90px 90px 80px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px}
+.bmi-calc{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:400px;margin:0 auto}
+.bmi-result{text-align:center;padding:20px;background:var(--surface3);border-radius:12px;margin-top:16px}
+.notif-badge{background:var(--red);color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:4px}
+.qr-box{width:100px;height:100px;background:var(--surface3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text3);text-align:center;margin:0 auto}
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:40px;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.footer h4{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:16px;letter-spacing:.5px}
+.footer p,.footer a{font-size:13px;color:var(--text3);display:block;margin-bottom:8px;text-decoration:none}
+.footer a:hover{color:var(--gold)}
+</style>
+
+<h2 class="sr-only">PowerFit Gym Management System — full website preview with navigation, admin dashboard, member management, plans, payments, and more.</h2>
+
+<nav>
+  <div class="nav-logo"><span>POWER</span>FIT <span style="font-size:11px;font-weight:400;color:var(--text3);margin-left:4px">GYM</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('plans')">Plans</a></li>
+    <li><a href="#" onclick="showPage('trainers')">Trainers</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    <li><a href="#" onclick="showPage('login')"><button class="btn-gold" style="padding:8px 18px">Login</button></a></li>
+  </ul>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero-section">
+    <div style="font-size:11px;letter-spacing:3px;color:var(--gold);margin-bottom:12px;font-weight:600">PREMIUM FITNESS CENTER</div>
+    <div class="hero-title">FORGE YOUR<br><span style="background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent">ULTIMATE BODY</span></div>
+    <p class="hero-sub">State-of-the-art equipment, expert trainers, and personalized plans to help you reach your peak performance.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" style="padding:14px 32px;font-size:15px" onclick="showPage('register')">Start Today</button>
+      <button class="btn-outline" style="padding:14px 32px;font-size:15px" onclick="showPage('plans')">View Plans</button>
+    </div>
+    <div style="display:flex;gap:48px;justify-content:center;margin-top:56px;position:relative">
+      <div style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--gold)">2,400+</div><div style="font-size:12px;color:var(--text3);margin-top:4px">Active Members</div></div>
+      <div style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--gold)">18</div><div style="font-size:12px;color:var(--text3);margin-top:4px">Expert Trainers</div></div>
+      <div style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--gold)">15+</div><div style="font-size:12px;color:var(--text3);margin-top:4px">Years Excellence</div></div>
+      <div style="text-align:center"><div style="font-size:32px;font-weight:700;color:var(--gold)">98%</div><div style="font-size:12px;color:var(--text3);margin-top:4px">Satisfaction Rate</div></div>
+    </div>
+  </div>
+
+  <!-- Features Strip -->
+  <div style="background:linear-gradient(135deg,var(--gold-dark),var(--gold));padding:16px 40px;display:flex;gap:40px;justify-content:center;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:10px;color:#000;font-size:13px;font-weight:600"><i class="ti ti-trophy" aria-hidden="true"></i> Premium Equipment</div>
+    <div style="display:flex;align-items:center;gap:10px;color:#000;font-size:13px;font-weight:600"><i class="ti ti-calendar" aria-hidden="true"></i> Flexible Scheduling</div>
+    <div style="display:flex;align-items:center;gap:10px;color:#000;font-size:13px;font-weight:600"><i class="ti ti-heart" aria-hidden="true"></i> Diet & Nutrition</div>
+    <div style="display:flex;align-items:center;gap:10px;color:#000;font-size:13px;font-weight:600"><i class="ti ti-qrcode" aria-hidden="true"></i> QR Check-In</div>
+    <div style="display:flex;align-items:center;gap:10px;color:#000;font-size:13px;font-weight:600"><i class="ti ti-device-mobile" aria-hidden="true"></i> Mobile App Ready</div>
+  </div>
+
+  <!-- Plans Preview -->
+  <div style="padding:60px 40px;background:var(--black)">
+    <div style="text-align:center;margin-bottom:40px">
+      <div style="font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:8px">MEMBERSHIP</div>
+      <div class="section-title" style="font-size:32px">Choose Your Plan</div>
+    </div>
+    <div class="grid-4" style="max-width:960px;margin:0 auto">
+      <div class="plan-card" onclick="showPage('plans')">
+        <div class="plan-name">Monthly</div>
+        <div class="plan-price">₹999</div>
+        <div class="plan-period">/month</div>
+        <div class="divider"></div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Full Gym Access</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Locker Room</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Basic Classes</div>
+        <div style="margin-top:20px"><button class="btn-outline" style="width:100%">Select</button></div>
+      </div>
+      <div class="plan-card featured" onclick="showPage('plans')">
+        <div class="plan-name">Quarterly</div>
+        <div class="plan-price">₹2,499</div>
+        <div class="plan-period">/3 months</div>
+        <div class="divider"></div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Full Gym Access</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Trainer Sessions</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Diet Plan</div>
+        <div style="margin-top:20px"><button class="btn-gold" style="width:100%">Select</button></div>
+      </div>
+      <div class="plan-card" onclick="showPage('plans')">
+        <div class="plan-name">Half-Yearly</div>
+        <div class="plan-price">₹4,499</div>
+        <div class="plan-period">/6 months</div>
+        <div class="divider"></div>
+        <div class="plan-feature"><i class="ti ti-check"></i>All Quarterly +</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Workout Plan</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Body Analysis</div>
+        <div style="margin-top:20px"><button class="btn-outline" style="width:100%">Select</button></div>
+      </div>
+      <div class="plan-card" onclick="showPage('plans')">
+        <div class="plan-name">Yearly</div>
+        <div class="plan-price">₹7,999</div>
+        <div class="plan-period">/year</div>
+        <div class="divider"></div>
+        <div class="plan-feature"><i class="ti ti-check"></i>All Access</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Priority Booking</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>2 Guest Passes</div>
+        <div style="margin-top:20px"><button class="btn-outline" style="width:100%">Select</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BMI Calculator -->
+  <div style="padding:40px;background:var(--surface)">
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:8px">FREE TOOL</div>
+      <div class="section-title" style="font-size:28px">BMI Calculator</div>
+    </div>
+    <div class="bmi-calc">
+      <div class="grid-2" style="gap:12px;margin-bottom:12px">
+        <div class="form-row"><label>Height (cm)</label><input type="number" id="bmi-h" placeholder="175" value="175"></div>
+        <div class="form-row"><label>Weight (kg)</label><input type="number" id="bmi-w" placeholder="70" value="70"></div>
+      </div>
+      <button class="btn-gold" style="width:100%" onclick="calcBMI()">Calculate BMI</button>
+      <div class="bmi-result" id="bmi-result" style="display:none">
+        <div style="font-size:40px;font-weight:700;color:var(--gold)" id="bmi-val">24.2</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:4px" id="bmi-cat">Normal Weight</div>
+        <div style="margin-top:12px">
+          <div class="progress-bar"><div class="progress-fill" id="bmi-bar" style="width:50%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:4px">
+            <span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div style="padding:60px 40px;background:var(--black)">
+    <div style="text-align:center;margin-bottom:40px">
+      <div style="font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:8px">TESTIMONIALS</div>
+      <div class="section-title" style="font-size:28px">What Members Say</div>
+    </div>
+    <div class="grid-3" style="max-width:900px;margin:0 auto">
+      <div class="card">
+        <div style="color:var(--gold);font-size:20px;margin-bottom:12px">★★★★★</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">"PowerFit transformed my fitness journey completely. The trainers are world-class and the facilities are top-notch!"</p>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:10px">
+          <div class="avatar">RK</div>
+          <div><div style="font-size:13px;font-weight:600">Rahul K.</div><div style="font-size:11px;color:var(--text3)">Yearly Member</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="color:var(--gold);font-size:20px;margin-bottom:12px">★★★★★</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">"The diet plans and workout routines are incredibly well designed. Lost 18kg in 4 months with proper guidance."</p>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:10px">
+          <div class="avatar">PS</div>
+          <div><div style="font-size:13px;font-weight:600">Priya S.</div><div style="font-size:11px;color:var(--text3)">6-Month Member</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="color:var(--gold);font-size:20px;margin-bottom:12px">★★★★★</div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7">"The QR check-in system and member portal is so convenient. Truly a 21st-century gym management system."</p>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:10px">
+          <div class="avatar">AT</div>
+          <div><div style="font-size:13px;font-weight:600">Arjun T.</div><div style="font-size:11px;color:var(--text3)">Quarterly Member</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="nav-logo" style="margin-bottom:12px;font-size:18px"><span>POWER</span>FIT GYM</div>
+        <p>Premium fitness center with state-of-the-art facilities and expert coaching.</p>
+        <p style="margin-top:12px">📍 123 Fitness Ave, Erode, TN</p>
+        <p>📞 +91 98765 43210</p>
+      </div>
+      <div>
+        <h4>QUICK LINKS</h4>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('plans')">Membership Plans</a>
+        <a href="#" onclick="showPage('trainers')">Our Trainers</a>
+        <a href="#" onclick="showPage('contact')">Contact Us</a>
+      </div>
+      <div>
+        <h4>MEMBER PORTAL</h4>
+        <a href="#" onclick="showPage('login')">Member Login</a>
+        <a href="#" onclick="showPage('register')">Register</a>
+        <a href="#" onclick="showPage('member-dash')">My Dashboard</a>
+      </div>
+      <div>
+        <h4>HOURS</h4>
+        <p>Mon – Fri: 5:00 AM – 11:00 PM</p>
+        <p>Saturday: 6:00 AM – 10:00 PM</p>
+        <p>Sunday: 7:00 AM – 9:00 PM</p>
+        <p style="margin-top:12px;color:var(--gold);font-size:12px">🏆 ISO 9001:2015 Certified</p>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:32px;padding-top:20px;text-align:center;font-size:12px;color:var(--text3)">© 2025 PowerFit Gym. All rights reserved. | Built with ❤ for fitness excellence.</div>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="page-login" class="page">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="icon"><i class="ti ti-bolt" style="color:#000;font-size:28px"></i></div>
+        <div class="nav-logo" style="font-size:22px"><span>POWER</span>FIT</div>
+        <div style="font-size:13px;color:var(--text3);margin-top:4px">Management System</div>
+      </div>
+      <div class="tab-nav" style="margin-bottom:24px">
+        <button class="tab-btn active" id="lt-admin" onclick="switchLoginTab('admin')">Admin Login</button>
+        <button class="tab-btn" id="lt-member" onclick="switchLoginTab('member')">Member Login</button>
+      </div>
+      <div class="form-row"><label>Email Address</label><input type="email" placeholder="admin@powerfit.com" id="login-email"></div>
+      <div class="form-row"><label>Password</label><input type="password" placeholder="••••••••" id="login-pass"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px">
+        <label style="display:flex;align-items:center;gap:6px;color:var(--text2);cursor:pointer"><input type="checkbox" style="width:auto"> Remember me</label>
+        <a href="#" style="color:var(--gold);text-decoration:none">Forgot password?</a>
+      </div>
+      <button class="btn-gold" style="width:100%;padding:12px;font-size:15px" onclick="doLogin()">Sign In</button>
+      <div style="text-align:center;margin-top:20px;font-size:13px;color:var(--text3)">New member? <a href="#" onclick="showPage('register')" style="color:var(--gold);text-decoration:none">Register here</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER PAGE -->
+<div id="page-register" class="page">
+  <div class="login-page">
+    <div class="login-card" style="width:520px">
+      <div class="login-logo">
+        <div class="nav-logo" style="font-size:22px"><span>POWER</span>FIT</div>
+        <div style="font-size:13px;color:var(--text3);margin-top:4px">Create Member Account</div>
+      </div>
+      <div class="grid-2" style="gap:12px">
+        <div class="form-row"><label>First Name</label><input placeholder="Prasanth"></div>
+        <div class="form-row"><label>Last Name</label><input placeholder="Kumar"></div>
+      </div>
+      <div class="form-row"><label>Email</label><input type="email" placeholder="prasanth@email.com"></div>
+      <div class="form-row"><label>Phone</label><input placeholder="+91 98765 43210"></div>
+      <div class="form-row"><label>Membership Plan</label>
+        <select><option>Monthly — ₹999</option><option>Quarterly — ₹2,499</option><option>Half-Yearly — ₹4,499</option><option selected>Yearly — ₹7,999</option></select>
+      </div>
+      <div class="grid-2" style="gap:12px">
+        <div class="form-row"><label>Password</label><input type="password" placeholder="••••••••"></div>
+        <div class="form-row"><label>Confirm Password</label><input type="password" placeholder="••••••••"></div>
+      </div>
+      <button class="btn-gold" style="width:100%;padding:12px;font-size:15px;margin-top:8px" onclick="showPage('member-dash')">Create Account</button>
+      <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text3)">Already a member? <a href="#" onclick="showPage('login')" style="color:var(--gold);text-decoration:none">Login</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="page-admin" class="page">
+  <div class="dashboard-layout">
+    <div class="sidebar">
+      <div style="padding:0 24px;margin-bottom:20px">
+        <div style="font-size:11px;color:var(--text3);letter-spacing:1px;font-weight:600">ADMIN PANEL</div>
+      </div>
+      <div class="sidebar-item active" onclick="showAdminSection('overview')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Overview</div>
+      <div class="sidebar-item" onclick="showAdminSection('members')"><i class="ti ti-users" aria-hidden="true"></i>Members</div>
+      <div class="sidebar-item" onclick="showAdminSection('payments')"><i class="ti ti-credit-card" aria-hidden="true"></i>Payments</div>
+      <div class="sidebar-item" onclick="showAdminSection('attendance')"><i class="ti ti-calendar-check" aria-hidden="true"></i>Attendance</div>
+      <div class="sidebar-item" onclick="showAdminSection('trainers-mgmt')"><i class="ti ti-barbell" aria-hidden="true"></i>Trainers</div>
+      <div class="sidebar-item" onclick="showAdminSection('notifications')"><i class="ti ti-bell" aria-hidden="true"></i>Notifications <span class="notif-badge">4</span></div>
+      <div class="sidebar-item" onclick="showAdminSection('reports')"><i class="ti ti-chart-bar" aria-hidden="true"></i>Reports</div>
+      <div style="margin-top:auto;padding-top:24px;border-top:1px solid var(--border);margin:40px 12px 0">
+        <div class="sidebar-item" onclick="showPage('home')"><i class="ti ti-logout" aria-hidden="true"></i>Logout</div>
+      </div>
+    </div>
+    <div class="main-content">
+      <!-- OVERVIEW SECTION -->
+      <div id="admin-overview">
+        <div class="section-title">Dashboard Overview</div>
+        <div class="section-sub">Welcome back, Admin — PowerFit Gym Management</div>
+        <div class="grid-4" style="margin-bottom:24px">
+          <div class="stat-card">
+            <div style="font-size:24px;color:var(--gold);margin-bottom:8px"><i class="ti ti-users" aria-hidden="true"></i></div>
+            <div class="stat-val">2,418</div>
+            <div class="stat-lbl">Total Members</div>
+            <div class="stat-delta" style="color:var(--green)">↑ 12% this month</div>
+          </div>
+          <div class="stat-card">
+            <div style="font-size:24px;color:var(--green);margin-bottom:8px"><i class="ti ti-user-check" aria-hidden="true"></i></div>
+            <div class="stat-val">1,984</div>
+            <div class="stat-lbl">Active Members</div>
+            <div class="stat-delta" style="color:var(--green)">↑ 8% vs last month</div>
+          </div>
+          <div class="stat-card">
+            <div style="font-size:24px;color:var(--red);margin-bottom:8px"><i class="ti ti-alert-circle" aria-hidden="true"></i></div>
+            <div class="stat-val">124</div>
+            <div class="stat-lbl">Expired Members</div>
+            <div class="stat-delta" style="color:var(--red)">↑ 5 this week</div>
+          </div>
+          <div class="stat-card">
+            <div style="font-size:24px;color:var(--gold);margin-bottom:8px"><i class="ti ti-currency-rupee" aria-hidden="true"></i></div>
+            <div class="stat-val">₹4.2L</div>
+            <div class="stat-lbl">Monthly Revenue</div>
+            <div class="stat-delta" style="color:var(--green)">↑ 18% vs last month</div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:24px">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <div style="font-size:14px;font-weight:600">Monthly Revenue</div>
+              <span class="badge badge-gold">2025</span>
+            </div>
+            <div class="chart-bar-wrap" id="rev-chart"></div>
+            <div class="chart-labels" id="rev-labels"></div>
+          </div>
+          <div class="card">
+            <div style="font-size:14px;font-weight:600;margin-bottom:16px">Membership Breakdown</div>
+            <div style="space-y:8px">
+              <div style="margin-bottom:12px">
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--text2)">Yearly</span><span style="color:var(--gold);font-weight:600">892 (37%)</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:37%"></div></div>
+              </div>
+              <div style="margin-bottom:12px">
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--text2)">Half-Yearly</span><span style="color:var(--gold);font-weight:600">580 (24%)</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:24%"></div></div>
+              </div>
+              <div style="margin-bottom:12px">
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--text2)">Quarterly</span><span style="color:var(--gold);font-weight:600">512 (21%)</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:21%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--text2)">Monthly</span><span style="color:var(--gold);font-weight:600">434 (18%)</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:18%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Due Alerts -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div style="font-size:14px;font-weight:600">⚠ Due & Expiring Members</div>
+            <span class="badge badge-red">31 require action</span>
+          </div>
+          <div class="member-row" style="background:rgba(226,75,74,.06);border-radius:8px 8px 0 0">
+            <div class="avatar" style="font-size:10px">VK</div>
+            <div><div style="font-weight:500;font-size:13px">Vijay Kumar</div><div style="font-size:11px;color:var(--text3)">PF-1042</div></div>
+            <span class="badge badge-red">Expired</span>
+            <div style="font-size:12px;color:var(--text2)">Yearly Plan</div>
+            <div class="countdown red">3 days ago</div>
+            <div style="display:flex;gap:6px"><span class="action-btn" title="Send reminder"><i class="ti ti-bell"></i></span><span class="action-btn" title="Edit"><i class="ti ti-edit"></i></span></div>
+          </div>
+          <div class="member-row" style="background:rgba(243,156,18,.06)">
+            <div class="avatar">SM</div>
+            <div><div style="font-weight:500;font-size:13px">Shalini M.</div><div style="font-size:11px;color:var(--text3)">PF-1087</div></div>
+            <span class="badge badge-orange">Expiring</span>
+            <div style="font-size:12px;color:var(--text2)">Half-Yearly</div>
+            <div class="countdown orange">2 days left</div>
+            <div style="display:flex;gap:6px"><span class="action-btn"><i class="ti ti-bell"></i></span><span class="action-btn"><i class="ti ti-edit"></i></span></div>
+          </div>
+          <div class="member-row" style="background:rgba(243,156,18,.04)">
+            <div class="avatar">AR</div>
+            <div><div style="font-weight:500;font-size:13px">Arun R.</div><div style="font-size:11px;color:var(--text3)">PF-1103</div></div>
+            <span class="badge badge-orange">Expiring</span>
+            <div style="font-size:12px;color:var(--text2)">Quarterly</div>
+            <div class="countdown orange">1 day left</div>
+            <div style="display:flex;gap:6px"><span class="action-btn"><i class="ti ti-bell"></i></span><span class="action-btn"><i class="ti ti-edit"></i></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMBERS SECTION -->
+      <div id="admin-members" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div class="section-title">Member Management</div>
+          <button class="btn-gold" onclick="document.getElementById('add-member-modal').classList.add('open')"><i class="ti ti-plus"></i> Add Member</button>
+        </div>
+        <div class="section-sub">Manage all gym memberships, plans, and member details</div>
+        <div style="display:flex;gap:12px;margin-bottom:16px">
+          <div class="search-bar" style="flex:1;margin-bottom:0"><i class="ti ti-search"></i><input placeholder="Search by name, ID, phone..."></div>
+          <select style="width:160px"><option>All Plans</option><option>Monthly</option><option>Quarterly</option><option>Half-Yearly</option><option>Yearly</option></select>
+          <select style="width:160px"><option>All Status</option><option>Active</option><option>Expiring</option><option>Expired</option></select>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="table-head">
+            <span></span><span>Member</span><span>Status</span><span>Plan</span><span>Expiry</span><span>Actions</span>
+          </div>
+          <div id="members-list"></div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS SECTION -->
+      <div id="admin-payments" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div class="section-title">Payment Tracking</div>
+          <button class="btn-gold"><i class="ti ti-download"></i> Export PDF</button>
+        </div>
+        <div class="section-sub">Track all payments, dues, and generate invoices</div>
+        <div class="grid-3" style="margin-bottom:24px">
+          <div class="stat-card"><div class="stat-val" style="color:var(--green)">₹3,84,200</div><div class="stat-lbl">Total Collected (May)</div></div>
+          <div class="stat-card"><div class="stat-val" style="color:var(--red)">₹28,500</div><div class="stat-lbl">Pending Dues</div></div>
+          <div class="stat-card"><div class="stat-val" style="color:var(--gold)">47</div><div class="stat-lbl">Payments This Week</div></div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="display:grid;grid-template-columns:1fr 80px 90px 90px 80px;gap:12px;padding:10px 16px;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;font-weight:600;border-bottom:1px solid var(--border)">
+            <span>Member</span><span>Amount</span><span>Plan</span><span>Date</span><span>Status</span>
+          </div>
+          <div id="payments-list"></div>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE SECTION -->
+      <div id="admin-attendance" style="display:none">
+        <div class="section-title">Attendance System</div>
+        <div class="section-sub">Daily attendance tracking with QR code check-in</div>
+        <div class="grid-3" style="margin-bottom:24px">
+          <div class="stat-card"><div class="stat-val">184</div><div class="stat-lbl">Today's Attendance</div><div class="stat-delta" style="color:var(--green)">Peak: 9–11 AM</div></div>
+          <div class="stat-card"><div class="stat-val">1,240</div><div class="stat-lbl">This Week</div><div class="stat-delta" style="color:var(--gold)">Avg 177/day</div></div>
+          <div class="stat-card"><div class="stat-val">4,820</div><div class="stat-lbl">This Month</div><div class="stat-delta" style="color:var(--green)">↑ 6% vs last month</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div style="font-size:14px;font-weight:600;margin-bottom:20px">QR Code Check-In</div>
+            <div class="qr-box">
+              <div>
+                <div style="font-size:28px;letter-spacing:-1px;line-height:1">▓▒░▒▓▒░<br>░▓▒▓░▒▓<br>▒░▒▓▒░▒<br>▓▒░▓▒▓░<br>░▒▓░▒▓▒</div>
+                <div style="margin-top:6px;font-size:9px;color:var(--text3)">SCAN TO CHECK-IN</div>
+              </div>
+            </div>
+            <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text2)">Daily QR — Refreshes at midnight</div>
+            <button class="btn-gold" style="width:100%;margin-top:12px">Generate New QR</button>
+          </div>
+          <div class="card">
+            <div style="font-size:14px;font-weight:600;margin-bottom:16px">Manual Check-In</div>
+            <div class="form-row"><label>Member ID / Phone</label><input placeholder="PF-1042 or phone number"></div>
+            <button class="btn-gold" style="width:100%;margin-top:4px">Mark Attendance</button>
+            <div class="divider"></div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:12px">Recent Check-Ins Today</div>
+            <div id="attendance-list" style="font-size:13px;color:var(--text2)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAINERS SECTION -->
+      <div id="admin-trainers-mgmt" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div class="section-title">Trainer Management</div>
+          <button class="btn-gold"><i class="ti ti-plus"></i> Add Trainer</button>
+        </div>
+        <div class="section-sub">Manage trainers, schedules, and member assignments</div>
+        <div class="grid-3">
+          <div class="trainer-card">
+            <div class="trainer-avatar">RJ</div>
+            <div style="padding:16px">
+              <div style="font-weight:600">Raj Fitness</div>
+              <div style="font-size:12px;color:var(--gold)">Head Trainer · 8 yrs</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:4px">Strength & Conditioning</div>
+              <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px">
+                <span style="color:var(--text2)">Members: <strong style="color:var(--gold)">28</strong></span>
+                <span class="badge badge-green">Active</span>
+              </div>
+              <button class="btn-outline" style="width:100%;margin-top:12px;font-size:12px">Manage Schedule</button>
+            </div>
+          </div>
+          <div class="trainer-card">
+            <div class="trainer-avatar" style="background:linear-gradient(135deg,#3A1A50,#6B2D8B,#9B59B6)">AK</div>
+            <div style="padding:16px">
+              <div style="font-weight:600">Anita K.</div>
+              <div style="font-size:12px;color:var(--gold)">Yoga & Zumba · 5 yrs</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:4px">Flexibility & Core</div>
+              <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px">
+                <span style="color:var(--text2)">Members: <strong style="color:var(--gold)">22</strong></span>
+                <span class="badge badge-green">Active</span>
+              </div>
+              <button class="btn-outline" style="width:100%;margin-top:12px;font-size:12px">Manage Schedule</button>
+            </div>
+          </div>
+          <div class="trainer-card">
+            <div class="trainer-avatar" style="background:linear-gradient(135deg,#0D3B2E,#1A6B50,#27AE82)">MV</div>
+            <div style="padding:16px">
+              <div style="font-weight:600">Murali V.</div>
+              <div style="font-size:12px;color:var(--gold)">CrossFit · 6 yrs</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:4px">HIIT & Endurance</div>
+              <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px">
+                <span style="color:var(--text2)">Members: <strong style="color:var(--gold)">19</strong></span>
+                <span class="badge badge-green">Active</span>
+              </div>
+              <button class="btn-outline" style="width:100%;margin-top:12px;font-size:12px">Manage Schedule</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS SECTION -->
+      <div id="admin-notifications" style="display:none">
+        <div class="section-title">Notification Center</div>
+        <div class="section-sub">Send reminders via SMS, WhatsApp, and Email</div>
+        <div class="grid-3" style="margin-bottom:24px">
+          <div class="card" style="text-align:center">
+            <i class="ti ti-message" style="font-size:28px;color:var(--gold);margin-bottom:8px" aria-hidden="true"></i>
+            <div style="font-weight:600;margin-bottom:4px">SMS (Twilio)</div>
+            <span class="badge badge-green">Connected</span>
+            <div style="font-size:12px;color:var(--text3);margin-top:8px">Auto-sends 2 days before expiry</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <i class="ti ti-brand-whatsapp" style="font-size:28px;color:var(--green);margin-bottom:8px" aria-hidden="true"></i>
+            <div style="font-weight:600;margin-bottom:4px">WhatsApp API</div>
+            <span class="badge badge-green">Connected</span>
+            <div style="font-size:12px;color:var(--text3);margin-top:8px">Send renewal reminders</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <i class="ti ti-mail" style="font-size:28px;color:var(--gold);margin-bottom:8px" aria-hidden="true"></i>
+            <div style="font-weight:600;margin-bottom:4px">Email (Firebase)</div>
+            <span class="badge badge-green">Connected</span>
+            <div style="font-size:12px;color:var(--text3);margin-top:8px">Invoice & receipts auto-sent</div>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:14px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600">Recent Notification Log</div>
+          <div id="notif-log"></div>
+        </div>
+      </div>
+
+      <!-- REPORTS SECTION -->
+      <div id="admin-reports" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div class="section-title">Reports & Analytics</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-outline" style="font-size:12px"><i class="ti ti-file-spreadsheet"></i> Export Excel</button>
+            <button class="btn-gold" style="font-size:12px"><i class="ti ti-pdf"></i> Export PDF</button>
+          </div>
+        </div>
+        <div class="section-sub">Comprehensive analytics for business decisions</div>
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="card">
+            <div style="font-size:14px;font-weight:600;margin-bottom:16px">Revenue vs Target (2025)</div>
+            <div class="chart-bar-wrap" id="report-chart" style="height:140px"></div>
+            <div class="chart-labels" id="report-labels"></div>
+          </div>
+          <div class="card">
+            <div style="font-size:14px;font-weight:600;margin-bottom:16px">New Members Growth</div>
+            <div class="chart-bar-wrap" id="growth-chart" style="height:140px"></div>
+            <div class="chart-labels" id="growth-labels"></div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="stat-card"><div class="stat-val" style="color:var(--gold)">₹49.8L</div><div class="stat-lbl">Annual Revenue (YTD)</div><div class="stat-delta" style="color:var(--green)">↑ 22% vs last year</div></div>
+          <div class="stat-card"><div class="stat-val">312</div><div class="stat-lbl">New Members (2025)</div><div class="stat-delta" style="color:var(--green)">↑ 15% growth</div></div>
+          <div class="stat-card"><div class="stat-val" style="color:var(--red)">₹28,500</div><div class="stat-lbl">Outstanding Dues</div><div class="stat-delta" style="color:var(--orange)">47 members pending</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBER DASHBOARD -->
+<div id="page-member-dash" class="page">
+  <div class="dashboard-layout">
+    <div class="sidebar">
+      <div style="padding:0 24px;margin-bottom:20px">
+        <div style="font-size:11px;color:var(--text3);letter-spacing:1px;font-weight:600">MEMBER PANEL</div>
+      </div>
+      <div style="padding:12px 20px;margin:0 12px 16px;background:var(--surface3);border-radius:10px;border:1px solid var(--border)">
+        <div class="avatar" style="margin-bottom:8px;width:40px;height:40px">PK</div>
+        <div style="font-size:13px;font-weight:600">Prasanth K.</div>
+        <div style="font-size:11px;color:var(--text3)">ID: PF-2024</div>
+        <span class="badge badge-green" style="margin-top:6px">Active Member</span>
+      </div>
+      <div class="sidebar-item active"><i class="ti ti-home" aria-hidden="true"></i>My Dashboard</div>
+      <div class="sidebar-item"><i class="ti ti-id-badge" aria-hidden="true"></i>Membership</div>
+      <div class="sidebar-item"><i class="ti ti-credit-card" aria-hidden="true"></i>Payments</div>
+      <div class="sidebar-item"><i class="ti ti-barbell" aria-hidden="true"></i>Workout Plan</div>
+      <div class="sidebar-item"><i class="ti ti-salad" aria-hidden="true"></i>Diet Plan</div>
+      <div class="sidebar-item"><i class="ti ti-calendar-stats" aria-hidden="true"></i>Attendance</div>
+      <div class="sidebar-item" onclick="showPage('home')"><i class="ti ti-logout" aria-hidden="true"></i>Logout</div>
+    </div>
+    <div class="main-content">
+      <div class="section-title">My Dashboard</div>
+      <div class="section-sub">Welcome back, Prasanth — Keep pushing your limits!</div>
+      <div class="grid-4" style="margin-bottom:24px">
+        <div class="stat-card">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px">MEMBERSHIP STATUS</div>
+          <div class="stat-val" style="font-size:20px;color:var(--green)">ACTIVE</div>
+          <div class="stat-lbl">Yearly Plan</div>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px">EXPIRES IN</div>
+          <div class="stat-val" style="font-size:20px;color:var(--gold)">187</div>
+          <div class="stat-lbl">Days remaining</div>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px">THIS MONTH</div>
+          <div class="stat-val" style="font-size:20px">18</div>
+          <div class="stat-lbl">Attendance Days</div>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:6px">TRAINER</div>
+          <div class="stat-val" style="font-size:16px;line-height:1.3">Raj Fitness</div>
+          <div class="stat-lbl">Head Trainer</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div style="font-size:14px;font-weight:600;margin-bottom:16px">My Membership Card</div>
+          <div style="background:linear-gradient(135deg,#1A1200,#2A1F00);border:1px solid var(--gold);border-radius:12px;padding:20px;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.15),transparent)"></div>
+            <div style="font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:12px">POWERFIT GYM · MEMBER</div>
+            <div style="font-size:18px;font-weight:700">Prasanth Kumar</div>
+            <div style="font-size:12px;color:var(--text3);margin:4px 0 16px">ID: PF-2024</div>
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <div><div style="color:var(--text3)">Plan</div><div style="color:var(--gold);font-weight:600">Yearly</div></div>
+              <div><div style="color:var(--text3)">Valid Until</div><div style="color:var(--gold);font-weight:600">Dec 2025</div></div>
+              <div><div style="color:var(--text3)">Trainer</div><div style="color:var(--gold);font-weight:600">Raj F.</div></div>
+            </div>
+          </div>
+          <button class="btn-gold" style="width:100%;margin-top:12px"><i class="ti ti-download"></i> Download Card</button>
+        </div>
+        <div class="card">
+          <div style="font-size:14px;font-weight:600;margin-bottom:16px">Today's Workout Plan</div>
+          <div style="font-size:12px;color:var(--gold);font-weight:600;margin-bottom:12px">DAY 4 — CHEST & TRICEPS</div>
+          <div id="workout-list" style="font-size:13px;color:var(--text2)"></div>
+          <div style="margin-top:16px">
+            <div style="font-size:12px;color:var(--text3);margin-bottom:6px">Overall Progress</div>
+            <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:68%"></div></div>
+            <div style="font-size:11px;color:var(--text3);margin-top:4px">68% of monthly goal achieved</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANS PAGE -->
+<div id="page-plans" class="page">
+  <div style="padding:60px 40px;background:var(--black);min-height:calc(100vh - 64px)">
+    <div style="text-align:center;margin-bottom:48px">
+      <div style="font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:8px">PRICING</div>
+      <div style="font-size:36px;font-weight:700;margin-bottom:8px">Membership Plans</div>
+      <p style="font-size:15px;color:var(--text2)">Choose the plan that fits your fitness goals and budget</p>
+    </div>
+    <div class="grid-4" style="max-width:1040px;margin:0 auto 48px">
+      <div class="plan-card">
+        <div class="plan-name">Monthly</div>
+        <div class="plan-price">₹999</div>
+        <div class="plan-period">per month</div>
+        <div class="divider"></div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Full Gym Access (30 days)</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Locker & Shower</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Basic Classes</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>QR Check-In</div>
+        <div class="plan-feature" style="color:var(--text3)"><i class="ti ti-x" style="color:var(--text3)"></i>Personal Trainer</div>
+        <div class="plan-feature" style="color:var(--text3)"><i class="ti ti-x" style="color:var(--text3)"></i>Diet Plan</div>
+        <div style="margin-top:20px"><button class="btn-outline" style="width:100%" onclick="showPage('register')">Get Started</button></div>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-name">Quarterly</div>
+        <div class="plan-price">₹2,499</div>
+        <div class="plan-period">per 3 months · Save ₹498</div>
+        <div class="divider"></div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Full Gym Access (90 days)</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Locker & Shower</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>All Group Classes</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>2 Trainer Sessions</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Diet Plan</div>
+        <div class="plan-feature" style="color:var(--text3)"><i class="ti ti-x" style="color:var(--text3)"></i>Body Analysis</div>
+        <div style="margin-top:20px"><button class="btn-gold" style="width:100%" onclick="showPage('register')">Get Started</button></div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Half-Yearly</div>
+        <div class="plan-price">₹4,499</div>
+        <div class="plan-period">per 6 months · Save ₹1,495</div>
+        <div class="divider"></div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Full Gym Access (180 days)</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Locker & Shower</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>All Group Classes</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>4 Trainer Sessions</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Custom Diet Plan</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Body Analysis</div>
+        <div style="margin-top:20px"><button class="btn-outline" style="width:100%" onclick="showPage('register')">Get Started</button></div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Yearly</div>
+        <div class="plan-price">₹7,999</div>
+        <div class="plan-period">per year · Save ₹3,989</div>
+        <div class="divider"></div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Full Gym Access (365 days)</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Priority Locker</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>All Classes + Workshops</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Unlimited Trainer Access</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>Weekly Diet Adjustment</div>
+        <div class="plan-feature"><i class="ti ti-check"></i>2 Guest Passes/month</div>
+        <div style="margin-top:20px"><button class="btn-outline" style="width:100%" onclick="showPage('register')">Get Started</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRAINERS PAGE -->
+<div id="page-trainers" class="page">
+  <div style="padding:60px 40px;background:var(--black);min-height:calc(100vh - 64px)">
+    <div style="text-align:center;margin-bottom:48px">
+      <div style="font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:8px">OUR TEAM</div>
+      <div style="font-size:36px;font-weight:700">Expert Trainers</div>
+    </div>
+    <div class="grid-3" style="max-width:900px;margin:0 auto">
+      <div class="trainer-card">
+        <div class="trainer-avatar">RJ</div>
+        <div style="padding:20px">
+          <div style="font-weight:700;font-size:16px">Raj Fitness</div>
+          <div style="color:var(--gold);font-size:12px;margin-bottom:8px">Head Trainer · 8 Years</div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6">Specializes in strength training, powerlifting and body transformation programs.</p>
+          <div style="margin-top:12px;font-size:12px;color:var(--text3)">Certifications: NASM, ACE, CSCS</div>
+          <button class="btn-gold" style="width:100%;margin-top:16px">Book Session</button>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#3A1A50,#6B2D8B,#9B59B6)">AK</div>
+        <div style="padding:20px">
+          <div style="font-weight:700;font-size:16px">Anita K.</div>
+          <div style="color:var(--gold);font-size:12px;margin-bottom:8px">Yoga & Cardio · 5 Years</div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6">Expert in yoga, Zumba, flexibility training and core strengthening routines.</p>
+          <div style="margin-top:12px;font-size:12px;color:var(--text3)">Certifications: RYT-500, ZUMBA</div>
+          <button class="btn-gold" style="width:100%;margin-top:16px">Book Session</button>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar" style="background:linear-gradient(135deg,#0D3B2E,#1A6B50,#27AE82)">MV</div>
+        <div style="padding:20px">
+          <div style="font-weight:700;font-size:16px">Murali V.</div>
+          <div style="color:var(--gold);font-size:12px;margin-bottom:8px">CrossFit & HIIT · 6 Years</div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6">Specializes in CrossFit, HIIT training, and endurance building programs.</p>
+          <div style="margin-top:12px;font-size:12px;color:var(--text3)">Certifications: CrossFit L2, HIIT Pro</div>
+          <button class="btn-gold" style="width:100%;margin-top:16px">Book Session</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="page-contact" class="page">
+  <div style="padding:60px 40px;background:var(--black);min-height:calc(100vh - 64px)">
+    <div style="text-align:center;margin-bottom:48px">
+      <div style="font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:8px">GET IN TOUCH</div>
+      <div style="font-size:36px;font-weight:700">Contact Us</div>
+    </div>
+    <div class="grid-2" style="max-width:900px;margin:0 auto;gap:40px">
+      <div>
+        <div class="grid-2" style="gap:12px;margin-bottom:24px">
+          <div class="card" style="text-align:center">
+            <i class="ti ti-phone" style="font-size:24px;color:var(--gold);margin-bottom:8px" aria-hidden="true"></i>
+            <div style="font-size:13px;font-weight:600">Call Us</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:4px">+91 98765 43210</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <i class="ti ti-mail" style="font-size:24px;color:var(--gold);margin-bottom:8px" aria-hidden="true"></i>
+            <div style="font-size:13px;font-weight:600">Email</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:4px">info@powerfit.gym</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <i class="ti ti-map-pin" style="font-size:24px;color:var(--gold);margin-bottom:8px" aria-hidden="true"></i>
+            <div style="font-size:13px;font-weight:600">Location</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:4px">123 Fitness Ave, Erode</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <i class="ti ti-clock" style="font-size:24px;color:var(--gold);margin-bottom:8px" aria-hidden="true"></i>
+            <div style="font-size:13px;font-weight:600">Hours</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:4px">5 AM – 11 PM Daily</div>
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;height:200px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:13px">
+          <div style="text-align:center"><i class="ti ti-map" style="font-size:36px;color:var(--gold);display:block;margin-bottom:8px" aria-hidden="true"></i>Google Maps Integration<br><span style="font-size:11px">123 Fitness Avenue, Erode, Tamil Nadu</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:16px;font-weight:600;margin-bottom:20px">Send a Message</div>
+        <div class="form-row"><label>Full Name</label><input placeholder="Your name"></div>
+        <div class="form-row"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-row"><label>Subject</label><select><option>General Inquiry</option><option>Membership</option><option>Trainer Booking</option><option>Complaint</option></select></div>
+        <div class="form-row"><label>Message</label><textarea style="background:var(--surface3);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;width:100%;font-size:13px;font-family:inherit;resize:vertical;min-height:100px" placeholder="Type your message..."></textarea></div>
+        <button class="btn-gold" style="width:100%;padding:12px">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MEMBER MODAL -->
+<div class="modal-overlay" id="add-member-modal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h3>Add New Member</h3>
+      <span class="action-btn" onclick="document.getElementById('add-member-modal').classList.remove('open')"><i class="ti ti-x"></i></span>
+    </div>
+    <div class="grid-2" style="gap:12px">
+      <div class="form-row"><label>First Name</label><input placeholder="First name" id="nm-fname"></div>
+      <div class="form-row"><label>Last Name</label><input placeholder="Last name" id="nm-lname"></div>
+    </div>
+    <div class="form-row"><label>Phone Number</label><input placeholder="+91 98765 43210" id="nm-phone"></div>
+    <div class="form-row"><label>Email</label><input type="email" placeholder="member@email.com"></div>
+    <div class="form-row"><label>Membership Plan</label>
+      <select id="nm-plan"><option>Monthly — ₹999</option><option>Quarterly — ₹2,499</option><option>Half-Yearly — ₹4,499</option><option>Yearly — ₹7,999</option></select>
+    </div>
+    <div class="grid-2" style="gap:12px">
+      <div class="form-row"><label>Join Date</label><input type="date" id="nm-date"></div>
+      <div class="form-row"><label>Assign Trainer</label><select><option>Raj Fitness</option><option>Anita K.</option><option>Murali V.</option></select></div>
+    </div>
+    <div class="form-row"><label>Photo</label><input type="file" accept="image/*" style="padding:8px"></div>
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <button class="btn-outline" style="flex:1" onclick="document.getElementById('add-member-modal').classList.remove('open')">Cancel</button>
+      <button class="btn-gold" style="flex:1" onclick="addMember()">Add Member</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const members=[
+  {id:'PF-1001',name:'Kavitha S.',plan:'Yearly',days:210,status:'active',paid:'₹7,999'},
+  {id:'PF-1018',name:'Dinesh R.',plan:'Monthly',days:8,status:'active',paid:'₹999'},
+  {id:'PF-1042',name:'Vijay Kumar',plan:'Yearly',days:-3,status:'expired',paid:'₹7,999'},
+  {id:'PF-1065',name:'Meena P.',plan:'Quarterly',days:45,status:'active',paid:'₹2,499'},
+  {id:'PF-1087',name:'Shalini M.',plan:'Half-Yearly',days:2,status:'expiring',paid:'₹4,499'},
+  {id:'PF-1103',name:'Arun R.',plan:'Quarterly',days:1,status:'expiring',paid:'₹2,499'},
+  {id:'PF-1124',name:'Pradeep N.',plan:'Monthly',days:12,status:'active',paid:'₹999'},
+  {id:'PF-1136',name:'Lakshmi V.',plan:'Yearly',days:298,status:'active',paid:'₹7,999'},
+];
+
+const payments=[
+  {name:'Kavitha S.',amt:'₹7,999',plan:'Yearly',date:'Jan 5, 2025',status:'paid'},
+  {name:'Dinesh R.',amt:'₹999',plan:'Monthly',date:'May 1, 2025',status:'paid'},
+  {name:'Vijay Kumar',amt:'₹7,999',plan:'Yearly',date:'Apr 30, 2025',status:'overdue'},
+  {name:'Shalini M.',amt:'₹4,499',plan:'Half-Yearly',date:'May 8, 2025',status:'pending'},
+  {name:'Meena P.',amt:'₹2,499',plan:'Quarterly',date:'Mar 20, 2025',status:'paid'},
+  {name:'Arun R.',amt:'₹2,499',plan:'Quarterly',date:'May 9, 2025',status:'pending'},
+];
+
+const notifLog=[
+  {type:'warn',msg:'SMS sent to Arun R. — membership expires tomorrow','time':'2h ago'},
+  {type:'warn',msg:'WhatsApp sent to Shalini M. — 2 days remaining','time':'2h ago'},
+  {type:'danger',msg:'Vijay Kumar membership EXPIRED — renewal reminder sent','time':'3 days ago'},
+  {type:'success',msg:'Kavitha S. renewed Yearly plan — ₹7,999 collected','time':'5 days ago'},
+  {type:'success',msg:'New member Dinesh R. registered (Monthly plan)','time':'1 week ago'},
+];
+
+const attendance_recent=[
+  {name:'Kavitha S.',time:'7:12 AM',type:'QR'},
+  {name:'Meena P.',time:'7:34 AM',type:'QR'},
+  {name:'Lakshmi V.',time:'8:02 AM',type:'Manual'},
+  {name:'Pradeep N.',time:'9:15 AM',type:'QR'},
+  {name:'Dinesh R.',time:'10:40 AM',type:'QR'},
+];
+
+const workout=[
+  {ex:'Bench Press',sets:'4 × 10',done:true},
+  {ex:'Incline Dumbbell Press',sets:'3 × 12',done:true},
+  {ex:'Cable Flyes',sets:'3 × 15',done:false},
+  {ex:'Tricep Pushdown',sets:'4 × 12',done:false},
+  {ex:'Overhead Extension',sets:'3 × 10',done:false},
+];
+
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const rev=[2.1,2.4,2.8,3.1,4.2,0,0,0,0,0,0,0];
+const growth=[28,34,41,38,52,0,0,0,0,0,0,0];
+
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('page-'+p);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+  if(p==='admin'){renderAdmin();showAdminSection('overview');}
+  if(p==='member-dash'){renderMemberDash();}
+}
+
+function renderAdmin(){
+  renderRevChart();
+  renderMembersList();
+  renderPayments();
+  renderAttendance();
+  renderNotifLog();
+  renderReportChart();
+  renderGrowthChart();
+}
+
+function renderRevChart(){
+  const c=document.getElementById('rev-chart');const l=document.getElementById('rev-labels');
+  if(!c)return;
+  const max=Math.max(...rev.filter(v=>v>0));
+  c.innerHTML=rev.slice(0,5).map((v,i)=>`<div class="chart-bar" style="height:${(v/max)*100}%;min-height:4px" title="${months[i]}: ₹${v}L"></div>`).join('');
+  l.innerHTML=months.slice(0,5).map(m=>`<span>${m}</span>`).join('');
+}
+
+function renderReportChart(){
+  const c=document.getElementById('report-chart');const l=document.getElementById('report-labels');
+  if(!c)return;
+  const max=Math.max(...rev.filter(v=>v>0));
+  c.innerHTML=rev.slice(0,5).map((v,i)=>`<div class="chart-bar" style="height:${(v/max)*100}%;min-height:4px;opacity:.85" title="${months[i]}: ₹${v}L"></div>`).join('');
+  l.innerHTML=months.slice(0,5).map(m=>`<span>${m}</span>`).join('');
+}
+
+function renderGrowthChart(){
+  const c=document.getElementById('growth-chart');const l=document.getElementById('growth-labels');
+  if(!c)return;
+  const max=Math.max(...growth.filter(v=>v>0));
+  c.innerHTML=growth.slice(0,5).map((v,i)=>`<div class="chart-bar" style="height:${(v/max)*100}%;min-height:4px;background:linear-gradient(0deg,var(--gold-dark),var(--gold-light))" title="${months[i]}: ${v} new"></div>`).join('');
+  l.innerHTML=months.slice(0,5).map(m=>`<span>${m}</span>`).join('');
+}
+
+function renderMembersList(){
+  const el=document.getElementById('members-list');if(!el)return;
+  el.innerHTML=members.map(m=>{
+    let badge,cd;
+    if(m.status==='expired'){badge='<span class="badge badge-red">Expired</span>';cd=`<span class="countdown red">${Math.abs(m.days)}d ago</span>`;}
+    else if(m.status==='expiring'){badge='<span class="badge badge-orange">Expiring</span>';cd=`<span class="countdown orange">${m.days}d left</span>`;}
+    else{badge='<span class="badge badge-green">Active</span>';cd=`<span class="countdown green">${m.days}d left</span>`;}
+    const init=m.name.split(' ').map(w=>w[0]).join('').slice(0,2);
+    return `<div class="member-row"><div class="avatar" style="font-size:10px">${init}</div><div><div style="font-weight:500;font-size:13px">${m.name}</div><div style="font-size:11px;color:var(--text3)">${m.id}</div></div>${badge}<div style="font-size:12px;color:var(--text2)">${m.plan}</div>${cd}<div style="display:flex;gap:6px"><span class="action-btn" title="Edit"><i class="ti ti-edit"></i></span><span class="action-btn" title="Delete" style="color:var(--red)"><i class="ti ti-trash"></i></span></div></div>`;
+  }).join('');
+}
+
+function renderPayments(){
+  const el=document.getElementById('payments-list');if(!el)return;
+  el.innerHTML=payments.map(p=>{
+    const badge=p.status==='paid'?'badge-green':p.status==='overdue'?'badge-red':'badge-orange';
+    return `<div class="payment-row"><div><div style="font-weight:500;font-size:13px">${p.name}</div></div><div style="font-size:13px;font-weight:600;color:var(--gold)">${p.amt}</div><div style="font-size:12px;color:var(--text2)">${p.plan}</div><div style="font-size:12px;color:var(--text3)">${p.date}</div><span class="badge ${badge}" style="font-size:11px">${p.status}</span></div>`;
+  }).join('');
+}
+
+function renderAttendance(){
+  const el=document.getElementById('attendance-list');if(!el)return;
+  el.innerHTML=attendance_recent.map(a=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span>${a.name}</span><span style="color:var(--text3)">${a.time} · <span style="color:var(--gold)">${a.type}</span></span></div>`).join('');
+}
+
+function renderNotifLog(){
+  const el=document.getElementById('notif-log');if(!el)return;
+  el.innerHTML=notifLog.map(n=>{
+    const cls=n.type==='success'?'notif-success':n.type==='danger'?'notif-danger':'notif-warn';
+    const icon=n.type==='success'?'ti-check':n.type==='danger'?'ti-alert-circle':'ti-bell';
+    return `<div class="notification-item"><div class="notif-icon ${cls}"><i class="ti ${icon}" aria-hidden="true"></i></div><div style="flex:1"><div style="font-size:13px">${n.msg}</div><div style="font-size:11px;color:var(--text3);margin-top:3px">${n.time}</div></div></div>`;
+  }).join('');
+}
+
+function renderMemberDash(){
+  const el=document.getElementById('workout-list');if(!el)return;
+  el.innerHTML=workout.map(w=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)"><span style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;border-radius:3px;border:1px solid ${w.done?'var(--green)':'var(--border)'};background:${w.done?'var(--green)':'transparent'};display:inline-flex;align-items:center;justify-content:center;font-size:10px">${w.done?'✓':''}</span>${w.ex}</span><span style="color:var(--text3);font-size:12px">${w.sets}</span></div>`).join('');
+}
+
+function showAdminSection(s){
+  document.querySelectorAll('[id^="admin-"]').forEach(el=>el.style.display='none');
+  const el=document.getElementById('admin-'+s);if(el)el.style.display='block';
+  document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));
+  event&&event.currentTarget&&event.currentTarget.classList.add('active');
+  if(s==='reports'){setTimeout(()=>{renderReportChart();renderGrowthChart();},50);}
+}
+
+function switchLoginTab(t){
+  document.getElementById('lt-admin').classList.toggle('active',t==='admin');
+  document.getElementById('lt-member').classList.toggle('active',t==='member');
+  document.getElementById('login-email').placeholder=t==='admin'?'admin@powerfit.com':'member@powerfit.com';
+}
+
+function doLogin(){
+  const e=document.getElementById('login-email').value;
+  const p=document.getElementById('login-pass').value;
+  if(!e||!p){alert('Please enter credentials');return;}
+  const isAdmin=document.getElementById('lt-admin').classList.contains('active');
+  showPage(isAdmin?'admin':'member-dash');
+}
+
+function calcBMI(){
+  const h=parseFloat(document.getElementById('bmi-h').value);
+  const w=parseFloat(document.getElementById('bmi-w').value);
+  if(!h||!w)return;
+  const bmi=w/((h/100)**2);
+  const val=Math.round(bmi*10)/10;
+  let cat,pct;
+  if(bmi<18.5){cat='Underweight';pct=20;}
+  else if(bmi<25){cat='Normal Weight';pct=42;}
+  else if(bmi<30){cat='Overweight';pct=65;}
+  else{cat='Obese';pct=88;}
+  document.getElementById('bmi-val').textContent=val;
+  document.getElementById('bmi-cat').textContent=cat;
+  document.getElementById('bmi-bar').style.width=pct+'%';
+  document.getElementById('bmi-result').style.display='block';
+}
+
+function addMember(){
+  const fn=document.getElementById('nm-fname').value;
+  const ln=document.getElementById('nm-lname').value;
+  if(!fn||!ln){alert('Please enter member name');return;}
+  const id='PF-'+Math.floor(1200+Math.random()*800);
+  members.unshift({id,name:fn+' '+ln,plan:document.getElementById('nm-plan').value.split('—')[0].trim(),days:30,status:'active',paid:'₹999'});
+  renderMembersList();
+  document.getElementById('add-member-modal').classList.remove('open');
+  document.getElementById('nm-fname').value='';
+  document.getElementById('nm-lname').value='';
+}
+
+document.getElementById('add-member-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+document.getElementById('nm-date').value=new Date().toISOString().split('T')[0];
+</script>
